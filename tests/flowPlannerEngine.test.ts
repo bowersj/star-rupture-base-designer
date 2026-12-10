@@ -16,51 +16,48 @@ describe('flowPlannerEngine', () => {
   it('AC-1: merges shared intermediates and raw resources across multiple targets', () => {
     const result = resolveProductionFlow(catalog, {
       targets: [
-        { itemId: 'turbines', targetPerMin: 10 },
-        { itemId: 'valves', targetPerMin: 10 },
+        { itemId: 'pump', targetPerMin: 6 },
+        { itemId: 'valves', targetPerMin: 6 },
       ],
       tierPreset: 'standard',
       overrides: {},
     });
 
-    const turbinesNode = result.nodes.find((n) => n.itemId === 'turbines');
+    const pumpNode = result.nodes.find((n) => n.itemId === 'pump');
     const valvesNode = result.nodes.find((n) => n.itemId === 'valves');
-    const plateNode = result.nodes.find((n) => n.itemId === 'titanium-plate');
+    const housingNode = result.nodes.find((n) => n.itemId === 'titanium-housing');
     const oreNode = result.nodes.find((n) => n.itemId === 'titanium-ore');
 
-    expect(turbinesNode).toBeDefined();
-    expect(turbinesNode?.isTarget).toBe(true);
-    expect(turbinesNode?.targetPerMin).toBe(10);
+    expect(pumpNode).toBeDefined();
+    expect(pumpNode?.isTarget).toBe(true);
+    expect(pumpNode?.targetPerMin).toBe(6);
 
-    // valves is both a direct target (10/min) AND an upstream input to turbines
+    // valves is both a direct target (6/min) AND an upstream input to pump (6/min)
     expect(valvesNode).toBeDefined();
     expect(valvesNode?.isTarget).toBe(true);
-    expect(valvesNode?.targetPerMin).toBe(10);
-    expect(valvesNode?.downstreamPerMin).toBeGreaterThan(0);
-    expect(valvesNode?.requiredPerMin).toBeCloseTo(
-      (valvesNode?.targetPerMin ?? 0) + (valvesNode?.downstreamPerMin ?? 0),
-      3
-    );
+    expect(valvesNode?.targetPerMin).toBe(6);
+    expect(valvesNode?.downstreamPerMin).toBeCloseTo(6, 3);
+    expect(valvesNode?.requiredPerMin).toBeCloseTo(12, 3);
 
     // Single merged nodes for shared intermediates & raw resources
-    expect(result.nodes.filter((n) => n.itemId === 'titanium-plate')).toHaveLength(1);
+    expect(result.nodes.filter((n) => n.itemId === 'titanium-housing')).toHaveLength(1);
     expect(result.nodes.filter((n) => n.itemId === 'titanium-ore')).toHaveLength(1);
-    expect(plateNode?.requiredPerMin).toBeGreaterThan(0);
+    expect(housingNode?.requiredPerMin).toBeGreaterThan(0);
     expect(oreNode?.requiredPerMin).toBeGreaterThan(0);
 
     // Compare against resolving separately: combined titanium-ore must equal sum of separate runs
-    const onlyTurbines = resolveProductionFlow(catalog, {
-      targets: [{ itemId: 'turbines', targetPerMin: 10 }],
+    const onlyPump = resolveProductionFlow(catalog, {
+      targets: [{ itemId: 'pump', targetPerMin: 6 }],
       tierPreset: 'standard',
       overrides: {},
     });
     const onlyValves = resolveProductionFlow(catalog, {
-      targets: [{ itemId: 'valves', targetPerMin: 10 }],
+      targets: [{ itemId: 'valves', targetPerMin: 6 }],
       tierPreset: 'standard',
       overrides: {},
     });
     const expectedOre =
-      (onlyTurbines.nodes.find((n) => n.itemId === 'titanium-ore')?.requiredPerMin ?? 0) +
+      (onlyPump.nodes.find((n) => n.itemId === 'titanium-ore')?.requiredPerMin ?? 0) +
       (onlyValves.nodes.find((n) => n.itemId === 'titanium-ore')?.requiredPerMin ?? 0);
     expect(oreNode?.requiredPerMin).toBeCloseTo(expectedOre, 2);
   });

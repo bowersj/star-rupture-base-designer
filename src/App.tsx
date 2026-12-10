@@ -33,7 +33,7 @@ import { GridCanvas, type FocusRequest } from './components/GridCanvas';
 import { InspectorPanel, type Selection } from './components/InspectorPanel';
 import { ProductionPanel } from './components/ProductionPanel';
 import { ThermalHud } from './components/ThermalHud';
-import { Toolbar, type OverlayOptions } from './components/Toolbar';
+import { Toolbar, type AppView, type OverlayOptions } from './components/Toolbar';
 
 const BUNDLED_CATALOG = defaultCatalogJson as GameCatalog;
 const MAX_HISTORY = 40;
@@ -83,7 +83,7 @@ export const App: React.FC = () => {
   const [hudPinnedOpen, setHudPinnedOpen] = useState(false);
   const [focusRequest, setFocusRequest] = useState<FocusRequest | null>(null);
   const [showShortcuts, setShowShortcuts] = useState(false);
-  const [activeView, setActiveView] = useState<'map' | 'graph' | 'planner'>('map');
+  const [activeView, setActiveView] = useState<AppView>('map');
   const [graphInitialItemId, setGraphInitialItemId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -624,22 +624,16 @@ export const App: React.FC = () => {
   return (
     <div className="app-shell">
       <Toolbar
+        activeView={activeView}
         baseName={design.name}
         activeFloor={activeFloor}
         overlays={overlays}
         isCustomCatalog={customCatalog !== null}
-        showDependencyGraph={activeView === 'graph'}
-        showFlowPlanner={activeView === 'planner'}
+        onChangeView={setActiveView}
         onBaseNameChange={(name) => setDesign((p) => ({ ...p, name }))}
         onFloorChange={setActiveFloor}
         onToggleOverlay={(key) =>
           setOverlays((prev) => ({ ...prev, [key]: !prev[key] }))
-        }
-        onToggleDependencyGraph={() =>
-          setActiveView((v) => (v === 'graph' ? 'map' : 'graph'))
-        }
-        onToggleFlowPlanner={() =>
-          setActiveView((v) => (v === 'planner' ? 'map' : 'planner'))
         }
         onLoadSample={() => {
           commitDesign(() => createSampleMultiCoreDesign());

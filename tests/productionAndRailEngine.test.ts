@@ -17,9 +17,9 @@ describe('features/production-and-rail-simulation', () => {
       buildings: [
         // Ore Excavator v1 (1x): +120/m titanium-ore
         { id: 'e1', buildingId: 'ore-excavator', versionId: 'v1', x: 14, y: 18, floor: 0, rotation: 0, recipeId: 'mine-titanium' },
-        // Smelter v2 (2x): -120/m titanium-ore, +60/m titanium-bar
+        // Smelter v2 (2x): -120/m titanium-ore, +120/m titanium-bar
         { id: 's1', buildingId: 'smelter', versionId: 'v2', x: 18, y: 18, floor: 0, rotation: 0, recipeId: 'smelt-titanium-bar' },
-        // Smelter v1 (1x): -60/m titanium-ore, +30/m titanium-bar (causes -60/m ore deficit)
+        // Smelter v1 (1x): -60/m titanium-ore, +60/m titanium-bar (causes -60/m ore deficit)
         { id: 's2', buildingId: 'smelter', versionId: 'v1', x: 22, y: 18, floor: 0, rotation: 0, recipeId: 'smelt-titanium-bar' },
         // Wind Turbine v2: +180 MW
         { id: 'w1', buildingId: 'wind-turbine', versionId: 'v2', x: 26, y: 18, floor: 0, rotation: 0 },
@@ -34,8 +34,8 @@ describe('features/production-and-rail-simulation', () => {
     expect(ore.producedPerMin).toBe(120);
     expect(ore.consumedPerMin).toBe(180);
     expect(ore.netPerMin).toBe(-60);
-    expect(bar.producedPerMin).toBe(90);
-    expect(bar.netPerMin).toBe(90);
+    expect(bar.producedPerMin).toBe(180);
+    expect(bar.netPerMin).toBe(180);
 
     // Power: +2000 generated (Wind Turbine v2) vs (5 + 10 + 5 = 20) consumed -> +1980 MW net
     expect(metrics.power.generatedMW).toBe(2000);

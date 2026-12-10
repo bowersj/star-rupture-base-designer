@@ -267,5 +267,79 @@
     "correlation_id": "local-20261209172000-production-flow-planner",
     "body": "✅ Closing Walkthrough — Dedicated Production Flow Planner implemented and verified.\n\n- Specs: .spec/features/production-flow-planner.md, .spec/architecture/system-architecture.md, .spec/graph.json\n- Source: src/engine/flowPlannerEngine.ts, src/storage/flowPlannerStorage.ts, src/components/FlowPlannerView.tsx, src/components/Toolbar.tsx, src/App.tsx, src/styles.css\n- Tests: tests/flowPlannerEngine.test.ts (6 new tests; 34/34 Vitest tests passing, tsc --noEmit & vite build passing)\n- Spec Graph: Test-SpecGraph.ps1 IsValid=True, SpecCount=12, 0 errors, 0 warnings\n- Alignment Verdict: Aligned (Pass-1 findings on Undo/Redo scoping, rate input drafts, and duplicate import targets resolved; all REQ-1..8 and AC-1..6 verified)\n- Docs: Docs/architecture.md updated",
     "timestamp": "2026-12-09T17:48:45-07:00"
+  },
+  {
+    "action": "issue_create",
+    "correlation_id": "local-20261209205715-dynamic-toolbar-cleanup",
+    "title": "Enhancement: Clean, Dynamic View-Aware Application Toolbar with Workspace Switcher and Action Menus",
+    "labels": ["enhancement", "spec-approved"],
+    "target_specs": [
+      "features/building-and-rail-designer",
+      "features/catalog-and-static-hosting",
+      "features/production-flow-planner",
+      "features/item-dependency-graph"
+    ],
+    "timestamp": "2026-12-09T21:02:00-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261209205715-dynamic-toolbar-cleanup",
+    "body": "✅ Implementation Plan Approved by User (Combined Gate — zero .spec/ changes). Beginning execution of dynamic 3-zone Toolbar redesign, App.tsx integration, styles.css updates, and unit tests.",
+    "timestamp": "2026-12-09T21:02:00-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261209205715-dynamic-toolbar-cleanup",
+    "labels": ["enhancement", "implementation needed"],
+    "timestamp": "2026-12-09T21:02:00-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261209205715-dynamic-toolbar-cleanup",
+    "body": "✅ Closing Walkthrough — Dynamic 3-zone Application Toolbar implemented and verified.\n\n- Specs: Zero .spec/ changes (Combined Gate)\n- Source: src/components/Toolbar.tsx, src/App.tsx, src/styles.css\n- Tests: tests/toolbarNavigation.test.ts (4 new tests; 38/38 Vitest tests passing, tsc --noEmit & vite build passing)\n- Alignment Verdict: Aligned (all REQ/AC across building-and-rail-designer, catalog-and-static-hosting, production-flow-planner, and item-dependency-graph preserved)\n- Docs: Docs/architecture.md verified up to date (no changes needed)",
+    "timestamp": "2026-12-09T21:04:00-07:00"
+  },
+  {
+    "action": "issue_create",
+    "correlation_id": "local-20261209211000-recipe-accuracy-audit",
+    "title": "Bug: StarRupture Recipe Accuracy Audit & Catalog Corrections (25 Discrepancies)",
+    "labels": ["bug", "spec-pending"],
+    "target_specs": [
+      "features/building-and-rail-designer",
+      "features/item-dependency-graph",
+      "features/production-flow-planner"
+    ],
+    "timestamp": "2026-12-09T21:14:00-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261209211000-recipe-accuracy-audit",
+    "body": "✅ Spec Plan 1 Approved by User. Beginning .spec/ updates to features/building-and-rail-designer, features/item-dependency-graph, and features/production-flow-planner to reflect triple-checked StarRupture recipe ratios.",
+    "timestamp": "2026-12-09T21:14:00-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261209211000-recipe-accuracy-audit",
+    "labels": ["bug", "spec-approved"],
+    "note": "Phase 2 spec review passed: 3 feature specs updated cleanly, State-File Principle and graph parity intact.",
+    "timestamp": "2026-12-09T21:15:00-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261209211000-recipe-accuracy-audit",
+    "body": "✅ Implementation Plan 2 (Deep-Pass Updated) Approved by User. Beginning execution of 34 recipe/extractor updates in src/data/catalog.json (v1.3.0), src/data/sampleBase.ts, and Vitest test suites.",
+    "timestamp": "2026-12-09T23:14:00-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261209211000-recipe-accuracy-audit",
+    "labels": ["bug", "implementation needed"],
+    "timestamp": "2026-12-09T23:14:00-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261209211000-recipe-accuracy-audit",
+    "body": "✅ Closing Walkthrough — Deep-pass StarRupture recipe accuracy audit and 34 catalog updates completed and verified.\n\n- Specs: .spec/features/building-and-rail-designer.md, .spec/features/item-dependency-graph.md, .spec/features/production-flow-planner.md\n- Source: src/data/catalog.json (v1.3.0: 9 placeholder shadow recipes replaced with verified StarRupture recipes, 7 duplicate -alt entries removed, 25 rate/ingredient/extractor fixes applied), src/data/sampleBase.ts\n- Tests: tests/productionAndRailEngine.test.ts, tests/dependencyEngine.test.ts (+1 recipe accuracy regression test), tests/flowPlannerEngine.test.ts (39/39 Vitest tests passing, tsc --noEmit & vite build passing)\n- Alignment Verdict: Aligned (all updated AC-* scenarios verified; full catalog acyclic with zero broken item/building references)\n- Docs: Docs/architecture.md verified up to date (no hardcoded recipe numbers)",
+    "timestamp": "2026-12-09T23:16:00-07:00"
   }
 ]

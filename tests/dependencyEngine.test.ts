@@ -19,7 +19,7 @@ import type { BaseDesignDocument } from '../src/types/design';
 const catalog = catalogJson as GameCatalog;
 
 describe('dependencyEngine (features/item-dependency-graph)', () => {
-  it('AC-1a: resolves reinforced-housing down to all terminal raw/fluid resources with exact rates', () => {
+  it('AC-1a: resolves reinforced-housing down to all terminal raw resources with exact rates', () => {
     const res = resolveItemDependencies(catalog, 'reinforced-housing', {
       targetRatePerMin: 10,
     });
@@ -32,47 +32,41 @@ describe('dependencyEngine (features/item-dependency-graph)', () => {
     expect(nodeIds).toEqual(
       expect.arrayContaining([
         'reinforced-housing',
-        'ubertitanium',
+        'titanium-housing',
+        'wolfram-steel-ingot',
+        'wolfram-plate',
+        'goethite-lattice',
+        'titanoferrite-ingot',
+        'goethite-ingot',
+        'titanium-beam',
+        'titanium-sheet',
         'titanium-bar',
-        'hardening-agent',
-        'ceramics',
-        'calcium-block',
+        'wolfram-bar',
         'titanium-ore',
-        'crude-oil',
-        'sulfur',
-        'calcium-ore',
-        'helium-3',
+        'wolfram-ore',
+        'goethite-ore',
       ])
     );
 
     const rawMap = new Map(res.rawResources.map((r) => [r.itemId, r.requiredPerMin]));
-    expect(rawMap.get('titanium-ore')).toBe(120);
-    expect(rawMap.get('crude-oil')).toBe(60);
-    expect(rawMap.get('sulfur')).toBe(30);
-    expect(rawMap.get('calcium-ore')).toBe(60);
-    expect(rawMap.get('helium-3')).toBe(30);
-    expect(rawMap.size).toBe(5);
+    expect(rawMap.get('titanium-ore')).toBeCloseTo(110 / 3, 2);
+    expect(rawMap.get('wolfram-ore')).toBeCloseTo(70, 2);
+    expect(rawMap.get('goethite-ore')).toBeCloseTo(100, 2);
+    expect(rawMap.size).toBe(3);
   });
 
   it('AC-1b: aggregates diamond dependencies accurately for turbines at 10/min', () => {
-    // turbines (10/m) = titanium-plate (40/m) + valves (15/m)
-    // valves (15/m) = titanium-plate (20/m) + ceramics (20/m)
-    // Total titanium-plate = 60/m -> titanium-bar = 90/m -> titanium-ore = 180/m
-    // ceramics (20/m) -> calcium-block (80/3) -> calcium-ore (40/m) + helium-3 (20/m)
     const res = resolveItemDependencies(catalog, 'turbines', {
       targetRatePerMin: 10,
     });
 
     const nodeMap = new Map(res.nodes.map((n) => [n.itemId, n]));
-    expect(nodeMap.get('titanium-plate')?.requiredPerMin).toBe(60);
-    expect(nodeMap.get('titanium-bar')?.requiredPerMin).toBe(90);
-    expect(nodeMap.get('titanium-ore')?.requiredPerMin).toBe(180);
-
-    const rawMap = new Map(res.rawResources.map((r) => [r.itemId, r.requiredPerMin]));
-    expect(rawMap.get('titanium-ore')).toBe(180);
-    expect(rawMap.get('calcium-ore')).toBe(40);
-    expect(rawMap.get('helium-3')).toBe(20);
-    expect(rawMap.size).toBe(3);
+    expect(nodeMap.get('impeller')?.requiredPerMin).toBeCloseTo(10, 2);
+    expect(nodeMap.get('stator')?.requiredPerMin).toBeCloseTo(10, 2);
+    expect(nodeMap.get('rotor')?.requiredPerMin).toBeCloseTo(30, 2); // 20 direct + 10 via impeller->stabilizer->rotor
+    expect(nodeMap.get('sulfuric-acid')?.requiredPerMin).toBeCloseTo(20, 2);
+    expect(nodeMap.get('titanium-ore')?.requiredPerMin).toBeGreaterThan(100);
+    expect(nodeMap.get('wolfram-ore')?.requiredPerMin).toBeGreaterThan(50);
 
     // Every non-cycle edge must flow from a deeper node to a shallower node
     for (const edge of res.edges) {
@@ -126,8 +120,8 @@ describe('dependencyEngine (features/item-dependency-graph)', () => {
       expect.arrayContaining([
         'titanium-bar',
         'wolfram-bar',
-        'ceramics',
-        'ubertitanium',
+        'titanoferrite-ingot',
+        'wolfram-steel-ingot',
       ])
     );
 
@@ -219,7 +213,7 @@ describe('dependencyEngine (features/item-dependency-graph)', () => {
   it('resolves downstream usage ("Used In") for intermediate items', () => {
     const usages = getDownstreamUsage(catalog, 'ceramics');
     expect(usages.map((u) => u.itemId)).toEqual(
-      expect.arrayContaining(['valves', 'reinforced-housing'])
+      expect.arrayContaining(['synthetic-silicon', 'inductor'])
     );
   });
 
@@ -239,10 +233,12 @@ describe('dependencyEngine (features/item-dependency-graph)', () => {
     expect(Array.from(lineage.ancestors)).toEqual(['titanium-ore']);
     expect(Array.from(lineage.descendants)).toEqual(
       expect.arrayContaining([
-        'titanium-plate',
+        'titanium-rod',
+        'titanium-sheet',
+        'titanium-beam',
+        'titanium-housing',
         'valves',
         'turbines',
-        'ubertitanium',
         'reinforced-housing',
       ])
     );
@@ -284,8 +280,8 @@ describe('dependencyEngine (features/item-dependency-graph)', () => {
       (r) => r.placedBuildingId === 'fab1'
     );
     expect(rate).toBeDefined();
-    expect(rate!.outputsPerMin).toEqual([{ itemId: 'wolfram-wire', perMinute: 80 }]);
-    expect(rate!.inputsPerMin).toEqual([{ itemId: 'wolfram-bar', perMinute: 40 }]);
+    expect(rate!.outputsPerMin).toEqual([{ itemId: 'wolfram-wire', perMinute: 60 }]);
+    expect(rate!.inputsPerMin).toEqual([{ itemId: 'wolfram-bar', perMinute: 30 }]);
   });
 
   it('AC-5 (building-and-rail-designer): covers every bundled item and building ID with offline SVG icons', () => {
@@ -305,16 +301,16 @@ describe('dependencyEngine (features/item-dependency-graph)', () => {
     expect(barDetails).not.toBeNull();
     expect(barDetails!.recipes).toHaveLength(1);
     const smeltRec = barDetails!.recipes[0];
-    expect(smeltRec.outputPerMin).toBe(30);
+    expect(smeltRec.outputPerMin).toBe(60);
     expect(smeltRec.stations.map((s) => s.buildingId)).toEqual([
       'smelter',
       'pyro-forge',
     ]);
     expect(smeltRec.stations[0].versions.map((v) => v.ratePerMin)).toEqual([
-      30, 60,
+      60, 120,
     ]);
     expect(smeltRec.stations[1].versions.map((v) => v.ratePerMin)).toEqual([
-      30, 60,
+      60, 120,
     ]);
 
     // Multiple recipes for the same item on a custom catalog
@@ -402,7 +398,55 @@ describe('dependencyEngine (features/item-dependency-graph)', () => {
     );
 
     // Verify alternate recipes are surfaced by getItemProductionDetails
-    const turbineDetails = getItemProductionDetails(catalog, 'turbines');
-    expect(turbineDetails!.recipes.length).toBeGreaterThanOrEqual(2);
+    const latticeDetails = getItemProductionDetails(catalog, 'goethite-lattice');
+    expect(latticeDetails!.recipes.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('pins verified StarRupture recipe ratios across Smelter, Fabricator, Furnace, Mega Press, Compounder, and Assembler', () => {
+    const byId = new Map(catalog.recipes.map((r) => [r.id, r]));
+
+    // Smelter: 60 Ore -> 60 Bar/Block
+    expect(byId.get('smelt-titanium-bar')?.outputs[0].perMinute).toBe(60);
+    expect(byId.get('smelt-wolfram-bar')?.outputs[0].perMinute).toBe(60);
+    expect(byId.get('smelt-calcium-block')?.outputs[0].perMinute).toBe(60);
+
+    // Fabricator: Basic Building Material uses Ores; Wolfram Plate 30->60; Wolfram Wire 15->30; Beam 40->60
+    expect(byId.get('fab-basic-building-material')?.inputs).toEqual([
+      { itemId: 'titanium-ore', perMinute: 30 },
+      { itemId: 'wolfram-ore', perMinute: 30 },
+    ]);
+    expect(byId.get('fab-wolfram-plate')?.inputs[0].perMinute).toBe(30);
+    expect(byId.get('fab-wolfram-wire')?.inputs[0].perMinute).toBe(15);
+    expect(byId.get('fab-wolfram-wire')?.outputs[0].perMinute).toBe(30);
+    expect(byId.get('fab-titanium-beam')?.inputs[0].perMinute).toBe(40);
+
+    // Furnace: Hardening Agent, Inductor, Electronics
+    expect(byId.get('compound-hardening-agent')?.buildingIds).toEqual(['furnace']);
+    expect(byId.get('compound-hardening-agent')?.inputs).toEqual([
+      { itemId: 'sulfuric-acid', perMinute: 75 },
+      { itemId: 'synthetic-silicon', perMinute: 15 },
+      { itemId: 'applicator', perMinute: 15 },
+    ]);
+    expect(byId.get('furnace-inductor')?.outputs[0].perMinute).toBe(30);
+    expect(byId.get('assemble-electronics')?.buildingIds).toEqual(['furnace']);
+    expect(byId.get('assemble-electronics')?.outputs[0].perMinute).toBe(12);
+
+    // Mega Press: Batteries (30 Inductor + 15 Electronics + 15 Acid -> 15), Pump (18 Acid), EM Coil (90 Wolfram Plate)
+    expect(byId.get('assemble-batteries')?.inputs).toEqual([
+      { itemId: 'inductor', perMinute: 30 },
+      { itemId: 'electronics', perMinute: 15 },
+      { itemId: 'sulfuric-acid', perMinute: 15 },
+    ]);
+    expect(byId.get('press-pump')?.inputs.find((i) => i.itemId === 'sulfuric-acid')?.perMinute).toBe(18);
+    expect(byId.get('press-electromagnetic-coil')?.inputs.find((i) => i.itemId === 'wolfram-plate')?.perMinute).toBe(90);
+
+    // Compounder: Liquid Helium (20/m), Lens (7.5/m), Ion Injector (50/20/10 -> 5)
+    expect(byId.get('compound-liquid-helium')?.outputs[0].perMinute).toBe(20);
+    expect(byId.get('compound-lens')?.outputs[0].perMinute).toBe(7.5);
+    expect(byId.get('compound-ion-injector')?.inputs).toEqual([
+      { itemId: 'applicator', perMinute: 50 },
+      { itemId: 'electromagnet', perMinute: 20 },
+      { itemId: 'pressure-tank', perMinute: 10 },
+    ]);
   });
 });

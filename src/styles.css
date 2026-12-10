@@ -42,36 +42,164 @@ body,
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   background: var(--bg-panel);
   border-bottom: 1px solid var(--border);
+  min-height: 46px;
   flex-wrap: wrap;
+  position: relative;
+  z-index: 40;
 }
 
-.toolbar-brand {
+.toolbar-left,
+.toolbar-center,
+.toolbar-right {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+.toolbar-center {
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.toolbar-right {
+  margin-left: auto;
+}
+
+.toolbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  padding: 4px 6px 4px 2px;
+  border-radius: 6px;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.toolbar-brand:hover {
+  background: rgba(148, 163, 184, 0.08);
+}
+
 .brand-icon {
   color: #f97316;
+  flex-shrink: 0;
 }
 
 .brand-title {
   font-weight: 700;
+  font-size: 13.5px;
   letter-spacing: 0.02em;
   color: #f8fafc;
+  white-space: nowrap;
+}
+
+/* Segmented Primary Workspace Switcher */
+.view-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(7, 11, 20, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.view-tab:hover {
+  color: var(--text-main);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.view-tab.active {
+  background: rgba(34, 211, 238, 0.16);
+  border-color: rgba(34, 211, 238, 0.55);
+  color: var(--accent);
 }
 
 .base-name-input {
   background: var(--bg-card);
   border: 1px solid var(--border);
   color: var(--text-main);
-  padding: 4px 8px;
-  border-radius: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
   font-size: 12px;
-  width: 210px;
+  width: 175px;
+  transition: border-color 0.12s ease;
+}
+
+.base-name-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.toolbar-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: rgba(7, 11, 20, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.segment-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  padding: 0 5px;
+}
+
+.segment-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.segment-btn:hover {
+  color: var(--text-main);
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.segment-btn.active {
+  background: rgba(34, 211, 238, 0.16);
+  border-color: rgba(34, 211, 238, 0.5);
+  color: var(--accent);
 }
 
 .toolbar-group {
@@ -90,25 +218,39 @@ body,
 }
 
 .btn-chip,
-.btn-action {
+.btn-action,
+.btn-icon {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   color: var(--text-main);
-  padding: 4px 8px;
-  border-radius: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
   font-size: 12px;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.btn-icon {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
 }
 
 .btn-chip:hover,
-.btn-action:hover {
+.btn-action:hover,
+.btn-icon:hover {
   background: var(--bg-card-hover);
 }
 
-.btn-chip.active {
+.btn-chip.active,
+.btn-action.active,
+.btn-icon.active {
   background: rgba(34, 211, 238, 0.16);
   border-color: var(--accent);
   color: var(--accent);
@@ -122,6 +264,107 @@ body,
 .btn-action.warn {
   border-color: var(--warn);
   color: var(--warn);
+}
+
+.menu-chevron {
+  opacity: 0.7;
+}
+
+.btn-icon .status-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--warn);
+  box-shadow: 0 0 0 2px var(--bg-card);
+}
+
+/* Toolbar Dropdown Menus */
+.toolbar-dropdown {
+  position: relative;
+}
+
+.toolbar-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 215px;
+  background: #111c32;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 8px;
+  padding: 5px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 60;
+}
+
+.toolbar-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 7px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.catalog-badge {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.catalog-badge.default {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-muted);
+}
+
+.catalog-badge.custom {
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--warn);
+}
+
+.toolbar-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  padding: 7px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.toolbar-menu-item:hover {
+  background: var(--bg-card-hover);
+}
+
+.toolbar-menu-item.warn {
+  color: var(--warn);
+}
+
+.toolbar-menu-item.warn:hover {
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.toolbar-menu-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 2px;
 }
 
 /* Main Workspace */

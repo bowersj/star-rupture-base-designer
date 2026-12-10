@@ -171,7 +171,7 @@ export function createSampleMultiCoreDesign(): BaseDesignDocument {
       },
       {
         id: 'b-asm-1',
-        buildingId: 'assembler',
+        buildingId: 'mega-press',
         versionId: 'v1',
         x: 28,
         y: 5,
