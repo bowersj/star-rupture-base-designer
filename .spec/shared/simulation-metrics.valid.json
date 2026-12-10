@@ -1,0 +1,47 @@
+{
+  "cores": [
+    {
+      "coreId": "core-1",
+      "label": "Main Core",
+      "level": 1,
+      "baseCoolingCapacity": 1000,
+      "amplifierCoolingBonus": 50,
+      "effectiveMaxHeat": 1050,
+      "currentHeatLoad": 840,
+      "utilizationPercent": 80,
+      "status": "warning",
+      "coveredBuildingIds": ["b-1", "b-2"],
+      "overlappingBuildingIds": []
+    }
+  ],
+  "unshieldedBuildingIds": [],
+  "power": {
+    "generatedMW": 120,
+    "consumedMW": 80,
+    "netMW": 40
+  },
+  "production": {
+    "items": [
+      { "itemId": "titanium-ore", "producedPerMin": 120, "consumedPerMin": 120, "netPerMin": 0 },
+      { "itemId": "titanium-bar", "producedPerMin": 60, "consumedPerMin": 0, "netPerMin": 60 }
+    ],
+    "buildingRates": [
+      {
+        "placedBuildingId": "b-2",
+        "recipeId": "smelt-titanium",
+        "inputsPerMin": [{ "itemId": "titanium-ore", "perMinute": 120 }],
+        "outputsPerMin": [{ "itemId": "titanium-bar", "perMinute": 60 }]
+      }
+    ]
+  },
+  "rails": [
+    {
+      "placedRailId": "r-1",
+      "railId": "rail-v1",
+      "requiredItemsPerMin": 120,
+      "maxCapacityPerMin": 120,
+      "utilizationPercent": 100,
+      "status": "near-limit"
+    }
+  ]
+}

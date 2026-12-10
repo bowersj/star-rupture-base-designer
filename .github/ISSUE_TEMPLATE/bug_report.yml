@@ -1,0 +1,57 @@
+name: Bug Report
+description: Report a defect where implementation or tests diverge from .spec/ (or identify a Spec Gap)
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GitHub Issues track **temporal deltas** against `.spec/`.
+        Identify the affected `.spec/` contract IDs and describe the observed vs. expected behavior.
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: Problem Statement
+      description: What is broken, what is the observed behavior, and what is the expected behavior?
+      placeholder: |
+        - Observed behavior: ...
+        - Expected behavior: ...
+        - Reproduction steps: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: spec_context_manifest
+    attributes:
+      label: Target .spec/features/ & .spec/shared/ IDs (depends_on Context Manifest)
+      description: List the logical spec IDs in .spec/graph.json involved in this failure (and whether this is Bad Code, Bad Test, or a Spec Gap).
+      placeholder: |
+        - Feature ID: features/<feature-id>
+        - Shared contract IDs (depends_on): shared/<shared-id>
+        - Suspected category: [Bad Code | Bad Test | Spec Gap]
+    validations:
+      required: true
+
+  - type: textarea
+    id: explicit_non_goals
+    attributes:
+      label: Explicit Non-Goals (Scope Boundaries)
+      description: Explicitly list related areas or refactors that MUST NOT be touched while fixing this bug.
+      placeholder: |
+        - Do not refactor unrelated modules...
+        - Out of scope: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria (Given-When-Then)
+      description: Define the exact Given-When-Then regression scenario that proves the fix.
+      placeholder: |
+        - Given <failing precondition>
+          When <trigger>
+          Then <expected contract-compliant outcome>
+    validations:
+      required: true

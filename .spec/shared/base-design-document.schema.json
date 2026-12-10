@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://star-rupture-base-designer.local/schemas/base-design-document.schema.json",
+  "title": "StarRupture Base Design Document",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "name",
+    "gridSize",
+    "baseCores",
+    "buildings",
+    "rails"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "gridSize": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 10 },
+        "height": { "type": "integer", "minimum": 10 }
+      }
+    },
+    "activeFloor": { "type": "integer", "minimum": 0 },
+    "baseCores": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/PlacedBaseCore" }
+    },
+    "buildings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/PlacedBuilding" }
+    },
+    "rails": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/PlacedRail" }
+    }
+  },
+  "$defs": {
+    "PlacedBaseCore": {
+      "type": "object",
+      "required": ["id", "label", "level", "x", "y", "floor"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "level": { "type": "integer", "minimum": 1 },
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "floor": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "PlacedBuilding": {
+      "type": "object",
+      "required": ["id", "buildingId", "versionId", "x", "y", "floor", "rotation"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "buildingId": { "type": "string", "minLength": 1 },
+        "versionId": { "type": "string", "minLength": 1 },
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "floor": { "type": "integer", "minimum": 0 },
+        "rotation": { "type": "integer", "enum": [0, 90, 180, 270] },
+        "recipeId": { "type": ["string", "null"] }
+      }
+    },
+    "GridPoint": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" }
+      }
+    },
+    "PlacedRail": {
+      "type": "object",
+      "required": ["id", "railId", "fromBuildingId", "toBuildingId", "floor"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "railId": { "type": "string", "minLength": 1 },
+        "fromBuildingId": { "type": "string", "minLength": 1 },
+        "toBuildingId": { "type": "string", "minLength": 1 },
+        "itemId": { "type": ["string", "null"] },
+        "flowOverridePerMin": { "type": ["number", "null"], "minimum": 0 },
+        "floor": { "type": "integer", "minimum": 0 },
+        "waypoints": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/GridPoint" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "catalogVersion": "1.0.0",
+  "gameVersion": "EarlyAccess-0.1",
+  "baseCoreLevels": [],
+  "buildings": [],
+  "rails": [
+    { "id": "rail-bad", "label": "Broken Rail", "version": "v.0", "speedPerMinute": 0, "lanes": 0, "isMultiRail": false }
+  ],
+  "items": [],
+  "recipes": []
+}

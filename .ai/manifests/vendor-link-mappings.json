@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "managedBy": "StandardRepoDeploy",
+  "ignoredSubpaths": [
+    ".github/ISSUE_TEMPLATE",
+    ".github/workflows",
+    ".github/instructions",
+    ".github/CODEOWNERS",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/dependabot.yml"
+  ],
+  "mappings": [
+    {
+      "vendor": "claude",
+      "sourcePath": ".ai/capabilities",
+      "destinationPath": ".claude/skills/capabilities",
+      "mode": "childLinks"
+    },
+    {
+      "vendor": "claude",
+      "sourcePath": ".ai/workflows",
+      "destinationPath": ".claude/skills/workflows",
+      "mode": "childLinks"
+    },
+    {
+      "vendor": "claude",
+      "sourcePath": ".ai/personas",
+      "destinationPath": ".claude/agents",
+      "mode": "childLinks"
+    },
+    {
+      "vendor": "agents",
+      "sourcePath": ".ai/capabilities",
+      "destinationPath": ".agents/skills/capabilities",
+      "mode": "childLinks"
+    },
+    {
+      "vendor": "agents",
+      "sourcePath": ".ai/workflows",
+      "destinationPath": ".agents/workflows",
+      "mode": "childLinks"
+    },
+    {
+      "vendor": "agents",
+      "sourcePath": ".ai/personas",
+      "destinationPath": ".agents/personas",
+      "mode": "childLinks"
+    },
+    {
+      "vendor": "github-copilot",
+      "sourcePath": ".ai/integrations/copilot-instructions.md",
+      "destinationPath": ".github/copilot-instructions.md",
+      "mode": "fileLink"
+    },
+    {
+      "vendor": "github-copilot",
+      "sourcePath": ".ai/workflows",
+      "destinationPath": ".github/prompts/workflows",
+      "mode": "childLinks"
+    }
+  ]
+}

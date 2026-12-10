@@ -1,0 +1,65 @@
+name: Feature Proposal
+description: Propose a new feature or behavioral delta against .spec/
+title: "[Feature]: "
+labels: ["feature", "spec-pending"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GitHub Issues track **temporal deltas** against the declarative state in `.spec/`.
+        Complete all required fields below so Plan 1 and Phase 2 Spec Review can execute cleanly.
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: Problem Statement
+      description: What problem or gap exists today, and what outcome should the repository deliver?
+      placeholder: Describe the user/system need and expected outcome...
+    validations:
+      required: true
+
+  - type: textarea
+    id: spec_context_manifest
+    attributes:
+      label: Target .spec/features/ & .spec/shared/ IDs (depends_on Context Manifest)
+      description: List the logical spec IDs in .spec/graph.json that this change creates, updates, or depends on.
+      placeholder: |
+        - Target feature ID: features/<feature-id>
+        - Target/consumed shared IDs (depends_on): shared/<shared-id>
+        - Target architecture IDs (if applicable): architecture/<arch-id>
+    validations:
+      required: true
+
+  - type: textarea
+    id: explicit_non_goals
+    attributes:
+      label: Explicit Non-Goals (Scope Boundaries)
+      description: Explicitly list adjacent capabilities, refactors, or behaviors that are OUT OF SCOPE for this issue.
+      placeholder: |
+        - Not included: ...
+        - Explicitly prohibited: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria (Given-When-Then)
+      description: Provide deterministic Given-When-Then scenarios covering happy path and failure/boundary cases.
+      placeholder: |
+        - Given <precondition>
+          When <action>
+          Then <observable outcome>
+    validations:
+      required: true
+
+  - type: textarea
+    id: test_doc_impact
+    attributes:
+      label: Expected Test & Docs/ Impact
+      description: Note any unit/contract test suites or Docs/ pages expected to be added or updated.
+      placeholder: |
+        - Tests: ...
+        - Docs/: ...
+    validations:
+      required: false

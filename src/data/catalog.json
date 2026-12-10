@@ -1,0 +1,1754 @@
+{
+  "catalogVersion": "1.2.0",
+  "gameVersion": "StarRupture Early Access (2026)",
+  "baseCoreLevels": [
+    {
+      "level": 1,
+      "label": "Base Core Lv.1",
+      "coolingCapacity": 1000,
+      "radius": 24,
+      "upgradeCost": []
+    },
+    {
+      "level": 2,
+      "label": "Base Core Lv.2",
+      "coolingCapacity": 2500,
+      "radius": 30,
+      "upgradeCost": [
+        { "itemId": "meteor-heart", "amount": 30 },
+        { "itemId": "helium-3", "amount": 7200 },
+        { "itemId": "ceramics", "amount": 1800 },
+        { "itemId": "ignitium", "amount": 10 }
+      ]
+    },
+    {
+      "level": 3,
+      "label": "Base Core Lv.3",
+      "coolingCapacity": 4000,
+      "radius": 36,
+      "upgradeCost": [
+        { "itemId": "meteor-heart", "amount": 50 },
+        { "itemId": "ceramics", "amount": 2700 },
+        { "itemId": "synthetic-silicon", "amount": 600 },
+        { "itemId": "electronics", "amount": 600 },
+        { "itemId": "ignitium", "amount": 30 }
+      ]
+    },
+    {
+      "level": 4,
+      "label": "Base Core Lv.4",
+      "coolingCapacity": 6000,
+      "radius": 42,
+      "upgradeCost": [
+        { "itemId": "meteor-heart", "amount": 60 },
+        { "itemId": "valves", "amount": 400 },
+        { "itemId": "electronics", "amount": 800 },
+        { "itemId": "batteries", "amount": 900 },
+        { "itemId": "ignitium", "amount": 90 }
+      ]
+    },
+    {
+      "level": 5,
+      "label": "Base Core Lv.5",
+      "coolingCapacity": 10000,
+      "radius": 48,
+      "upgradeCost": [
+        { "itemId": "meteor-heart", "amount": 70 },
+        { "itemId": "turbines", "amount": 800 },
+        { "itemId": "batteries", "amount": 1200 },
+        { "itemId": "hardening-agent", "amount": 2300 },
+        { "itemId": "ignitium", "amount": 150 }
+      ]
+    },
+    {
+      "level": 6,
+      "label": "Base Core Lv.6",
+      "coolingCapacity": 25000,
+      "radius": 54,
+      "upgradeCost": [
+        { "itemId": "meteor-heart", "amount": 50 },
+        { "itemId": "turbines", "amount": 2000 },
+        { "itemId": "hardening-agent", "amount": 2500 },
+        { "itemId": "accumulators", "amount": 800 },
+        { "itemId": "ignitium", "amount": 150 }
+      ]
+    },
+    {
+      "level": 7,
+      "label": "Base Core Lv.7",
+      "coolingCapacity": 60000,
+      "radius": 60,
+      "upgradeCost": [
+        { "itemId": "meteor-heart", "amount": 30 },
+        { "itemId": "reinforced-housing", "amount": 1125 },
+        { "itemId": "ubertitanium", "amount": 1125 },
+        { "itemId": "accumulators", "amount": 1000 },
+        { "itemId": "ignitium", "amount": 100 }
+      ]
+    },
+    {
+      "level": 8,
+      "label": "Base Core Lv.8",
+      "coolingCapacity": 100000,
+      "radius": 68,
+      "upgradeCost": []
+    }
+  ],
+  "buildings": [
+    {
+      "id": "ore-excavator",
+      "name": "Ore Excavator",
+      "category": "extraction",
+      "color": "#d97706",
+      "footprint": { "width": 3, "height": 3 },
+      "versions": [
+        { "versionId": "v1", "label": "Ore Excavator v.1", "heatLoad": 5, "powerMW": -5, "speedMultiplier": 1.0, "inputPorts": 0, "outputPorts": 1 },
+        { "versionId": "v2", "label": "Ore Excavator v.2", "heatLoad": 10, "powerMW": -10, "speedMultiplier": 2.0, "inputPorts": 0, "outputPorts": 2 }
+      ]
+    },
+    {
+      "id": "helium-extractor",
+      "name": "Helium-3 Extractor",
+      "category": "extraction",
+      "color": "#a855f7",
+      "footprint": { "width": 3, "height": 3 },
+      "versions": [
+        { "versionId": "v1", "label": "Helium-3 Extractor v.1", "heatLoad": 8, "powerMW": -10, "speedMultiplier": 1.0, "inputPorts": 0, "outputPorts": 1 },
+        { "versionId": "v2", "label": "Helium-3 Extractor v.2", "heatLoad": 16, "powerMW": -20, "speedMultiplier": 2.0, "inputPorts": 0, "outputPorts": 2 }
+      ]
+    },
+    {
+      "id": "sulfur-extractor",
+      "name": "Sulfur Extractor",
+      "category": "extraction",
+      "color": "#eab308",
+      "footprint": { "width": 3, "height": 3 },
+      "versions": [
+        { "versionId": "v1", "label": "Sulfur Extractor v.1", "heatLoad": 8, "powerMW": -10, "speedMultiplier": 1.0, "inputPorts": 0, "outputPorts": 1 },
+        { "versionId": "v2", "label": "Sulfur Extractor v.2", "heatLoad": 16, "powerMW": -20, "speedMultiplier": 2.0, "inputPorts": 0, "outputPorts": 2 }
+      ]
+    },
+    {
+      "id": "oil-extractor",
+      "name": "Oil Extractor",
+      "category": "extraction",
+      "color": "#475569",
+      "footprint": { "width": 3, "height": 3 },
+      "versions": [
+        { "versionId": "v1", "label": "Oil Extractor v.1", "heatLoad": 8, "powerMW": -10, "speedMultiplier": 1.0, "inputPorts": 0, "outputPorts": 1 },
+        { "versionId": "v2", "label": "Oil Extractor v.2", "heatLoad": 16, "powerMW": -20, "speedMultiplier": 2.0, "inputPorts": 0, "outputPorts": 2 }
+      ]
+    },
+    {
+      "id": "laser-drill",
+      "name": "Laser Drill",
+      "category": "extraction",
+      "color": "#ef4444",
+      "footprint": { "width": 3, "height": 3 },
+      "versions": [
+        { "versionId": "v1", "label": "Laser Drill v.1", "heatLoad": 200, "powerMW": -35, "speedMultiplier": 1.5, "inputPorts": 0, "outputPorts": 1 }
+      ]
+    },
+    {
+      "id": "sonic-drill",
+      "name": "Sonic Drill",
+      "category": "extraction",
+      "color": "#06b6d4",
+      "footprint": { "width": 3, "height": 3 },
+      "versions": [
+        { "versionId": "v1", "label": "Sonic Drill v.1", "heatLoad": 200, "powerMW": -40, "speedMultiplier": 2.0, "inputPorts": 0, "outputPorts": 1 }
+      ]
+    },
+    {
+      "id": "smelter",
+      "name": "Smelter",
+      "category": "refining",
+      "color": "#f97316",
+      "footprint": { "width": 4, "height": 3 },
+      "versions": [
+        { "versionId": "v1", "label": "Smelter v.1", "heatLoad": 3, "powerMW": -5, "speedMultiplier": 1.0, "inputPorts": 1, "outputPorts": 1 },
+        { "versionId": "v2", "label": "Smelter v.2", "heatLoad": 6, "powerMW": -10, "speedMultiplier": 2.0, "inputPorts": 2, "outputPorts": 2 }
+      ]
+    },
+    {
+      "id": "furnace",
+      "name": "Furnace",
+      "category": "refining",
+      "color": "#ea580c",
+      "footprint": { "width": 4, "height": 3 },
+      "versions": [
+        { "versionId": "v1", "label": "Furnace v.1", "heatLoad": 8, "powerMW": -20, "speedMultiplier": 1.0, "inputPorts": 2, "outputPorts": 1 },
+        { "versionId": "v2", "label": "Furnace v.2", "heatLoad": 16, "powerMW": -40, "speedMultiplier": 2.0, "inputPorts": 2, "outputPorts": 2 }
+      ]
+    },
+    {
+      "id": "pyro-forge",
+      "name": "Pyro Forge",
+      "category": "refining",
+      "color": "#dc2626",
+      "footprint": { "width": 6, "height": 6 },
+      "versions": [
+        { "versionId": "v1", "label": "Pyro Forge v.1", "heatLoad": 180, "powerMW": -65, "speedMultiplier": 1.0, "inputPorts": 2, "outputPorts": 1 },
+        { "versionId": "v2", "label": "Pyro Forge v.2", "heatLoad": 320, "powerMW": -120, "speedMultiplier": 2.0, "inputPorts": 3, "outputPorts": 2 }
+      ]
+    },
+    {
+      "id": "refinery",
+      "name": "Refinery",
+      "category": "refining",
+      "color": "#c2410c",
+      "footprint": { "width": 6, "height": 6 },
+      "versions": [
+        { "versionId": "v1", "label": "Refinery v.1", "heatLoad": 80, "powerMW": -45, "speedMultiplier": 1.0, "inputPorts": 2, "outputPorts": 2 },
+        { "versionId": "v2", "label": "Refinery v.2", "heatLoad": 140, "powerMW": -85, "speedMultiplier": 2.0, "inputPorts": 3, "outputPorts": 3 }
+      ]
+    },
+    {
+      "id": "compounder",
+      "name": "Compounder",
+      "category": "refining",
+      "color": "#14b8a6",
+      "footprint": { "width": 6, "height": 6 },
+      "versions": [
+        { "versionId": "v1", "label": "Compounder v.1", "heatLoad": 60, "powerMW": -40, "speedMultiplier": 1.0, "inputPorts": 2, "outputPorts": 1 },
+        { "versionId": "v2", "label": "Compounder v.2", "heatLoad": 110, "powerMW": -75, "speedMultiplier": 2.0, "inputPorts": 3, "outputPorts": 2 }
+      ]
+    },
+    {
+      "id": "chemical-generator",
+      "name": "Chemical Generator",
+      "category": "refining",
+      "color": "#10b981",
+      "footprint": { "width": 4, "height": 4 },
+      "versions": [
+        { "versionId": "v1", "label": "Chemical Generator v.1", "heatLoad": 50, "powerMW": -35, "speedMultiplier": 1.0, "inputPorts": 2, "outputPorts": 1 }
+      ]
+    },
+    {
+      "id": "fabricator",
+      "name": "Fabricator",
+      "category": "manufacturing",
+      "color": "#3b82f6",
+      "footprint": { "width": 3, "height": 3 },
+      "versions": [
+        { "versionId": "v1", "label": "Fabricator v.1", "heatLoad": 5, "powerMW": -10, "speedMultiplier": 1.0, "inputPorts": 2, "outputPorts": 1 },
+        { "versionId": "v2", "label": "Fabricator v.2", "heatLoad": 10, "powerMW": -20, "speedMultiplier": 2.0, "inputPorts": 3, "outputPorts": 2 }
+      ]
+    },
+    {
+      "id": "assembler",
+      "name": "Assembler",
+      "category": "manufacturing",
+      "color": "#6366f1",
+      "footprint": { "width": 6, "height": 3 },
+      "versions": [
+        { "versionId": "v1", "label": "Assembler v.1", "heatLoad": 150, "powerMW": -50, "speedMultiplier": 1.0, "inputPorts": 3, "outputPorts": 1 },
+        { "versionId": "v2", "label": "Assembler v.2", "heatLoad": 260, "powerMW": -95, "speedMultiplier": 2.0, "inputPorts": 4, "outputPorts": 2 }
+      ]
+    },
+    {
+      "id": "mega-press",
+      "name": "Mega Press",
+      "category": "manufacturing",
+      "color": "#8b5cf6",
+      "footprint": { "width": 4, "height": 5 },
+      "versions": [
+        { "versionId": "v1", "label": "Mega Press v.1", "heatLoad": 15, "powerMW": -25, "speedMultiplier": 1.0, "inputPorts": 3, "outputPorts": 2 },
+        { "versionId": "v2", "label": "Mega Press v.2", "heatLoad": 30, "powerMW": -50, "speedMultiplier": 2.0, "inputPorts": 4, "outputPorts": 3 }
+      ]
+    },
+    {
+      "id": "facturer",
+      "name": "Facturer",
+      "category": "manufacturing",
+      "color": "#4f46e5",
+      "footprint": { "width": 6, "height": 6 },
+      "versions": [
+        { "versionId": "v1", "label": "Facturer v.1", "heatLoad": 500, "powerMW": -100, "speedMultiplier": 1.0, "inputPorts": 4, "outputPorts": 1 }
+      ]
+    },
+    {
+      "id": "basic-item-printer",
+      "name": "Basic Item Printer",
+      "category": "manufacturing",
+      "color": "#0ea5e9",
+      "footprint": { "width": 2, "height": 2 },
+      "versions": [
+        { "versionId": "v1", "label": "Basic Item Printer v.1", "heatLoad": 5, "powerMW": -5, "speedMultiplier": 1.0, "inputPorts": 1, "outputPorts": 1 }
+      ]
+    },
+    {
+      "id": "equipment-upgrade-station",
+      "name": "Equipment Upgrade Station",
+      "category": "manufacturing",
+      "color": "#0284c7",
+      "footprint": { "width": 2, "height": 2 },
+      "versions": [
+        { "versionId": "v1", "label": "Equipment Upgrade Station v.1", "heatLoad": 5, "powerMW": -5, "speedMultiplier": 1.0, "inputPorts": 1, "outputPorts": 0 }
+      ]
+    },
+    {
+      "id": "food-station",
+      "name": "Food Station",
+      "category": "manufacturing",
+      "color": "#10b981",
+      "footprint": { "width": 2, "height": 2 },
+      "versions": [
+        { "versionId": "v1", "label": "Food Station v.1", "heatLoad": 5, "powerMW": -10, "speedMultiplier": 1.0, "inputPorts": 2, "outputPorts": 1 }
+      ]
+    },
+    {
+      "id": "solar-generator",
+      "name": "Solar Generator",
+      "category": "power",
+      "color": "#facc15",
+      "footprint": { "width": 2, "height": 2 },
+      "versions": [
+        { "versionId": "v1", "label": "Solar Generator v.1", "heatLoad": 5, "powerMW": 10, "speedMultiplier": 1.0, "inputPorts": 0, "outputPorts": 0, "footprint": { "width": 2, "height": 2 } },
+        { "versionId": "v2", "label": "Solar Generator v.2", "heatLoad": 250, "powerMW": 1000, "speedMultiplier": 1.0, "inputPorts": 0, "outputPorts": 0, "footprint": { "width": 3, "height": 3 } }
+      ]
+    },
+    {
+      "id": "wind-turbine",
+      "name": "Wind Turbine",
+      "category": "power",
+      "color": "#38bdf8",
+      "footprint": { "width": 4, "height": 4 },
+      "versions": [
+        { "versionId": "v1", "label": "Wind Turbine v.1", "heatLoad": 10, "powerMW": 200, "speedMultiplier": 1.0, "inputPorts": 0, "outputPorts": 0 },
+        { "versionId": "v2", "label": "Wind Turbine v.2", "heatLoad": 0, "powerMW": 2000, "speedMultiplier": 1.0, "inputPorts": 0, "outputPorts": 0 }
+      ]
+    },
+    {
+      "id": "thermal-power-generator",
+      "name": "Thermal Power Generator",
+      "category": "power",
+      "color": "#fb923c",
+      "footprint": { "width": 4, "height": 4 },
+      "versions": [
+        { "versionId": "v1", "label": "Thermal Power Generator v.1", "heatLoad": 400, "powerMW": 1500, "speedMultiplier": 1.0, "inputPorts": 1, "outputPorts": 0 }
+      ]
+    },
+    {
+      "id": "base-core-amplifier",
+      "name": "Base Core Amplifier",
+      "category": "thermal",
+      "color": "#22d3ee",
+      "footprint": { "width": 2, "height": 2 },
+      "versions": [
+        { "versionId": "v1", "label": "Amplifier v.1 (+50 Cool / -250 Temp)", "heatLoad": 0, "coolingBonus": 50, "tempReduction": 250, "powerMW": -15, "speedMultiplier": 1.0, "inputPorts": 0, "outputPorts": 0 },
+        { "versionId": "v2", "label": "Amplifier v.2 (+20 Cool / -20 Temp)", "heatLoad": 0, "coolingBonus": 20, "tempReduction": 20, "powerMW": -10, "speedMultiplier": 1.0, "inputPorts": 0, "outputPorts": 0 }
+      ]
+    },
+    {
+      "id": "storage-depot",
+      "name": "Storage Depot",
+      "category": "storage",
+      "color": "#64748b",
+      "footprint": { "width": 2, "height": 2 },
+      "versions": [
+        { "versionId": "v1", "label": "Storage Depot v.1", "heatLoad": 5, "powerMW": -2, "speedMultiplier": 1.0, "inputPorts": 2, "outputPorts": 2, "footprint": { "width": 2, "height": 2 } },
+        { "versionId": "v2", "label": "Storage Depot v.2", "heatLoad": 15, "powerMW": -5, "speedMultiplier": 1.0, "inputPorts": 4, "outputPorts": 4, "footprint": { "width": 3, "height": 3 } }
+      ]
+    },
+    {
+      "id": "orbital-cargo-launcher",
+      "name": "Orbital Cargo Launcher",
+      "category": "logistics",
+      "color": "#ec4899",
+      "footprint": { "width": 3, "height": 3 },
+      "versions": [
+        { "versionId": "v1", "label": "Orbital Cargo Launcher v.1", "heatLoad": 150, "powerMW": -40, "speedMultiplier": 1.0, "inputPorts": 3, "outputPorts": 0, "footprint": { "width": 3, "height": 3 } },
+        { "versionId": "v2", "label": "Orbital Cargo Launcher v.2", "heatLoad": 250, "powerMW": -80, "speedMultiplier": 2.0, "inputPorts": 6, "outputPorts": 0, "footprint": { "width": 4, "height": 4 } }
+      ]
+    },
+    {
+      "id": "rail-modulator",
+      "name": "Rail Modulator",
+      "category": "logistics",
+      "color": "#06b6d4",
+      "footprint": { "width": 1, "height": 1 },
+      "versions": [
+        { "versionId": "v1", "label": "Rail Modulator v.1 (3-Way)", "heatLoad": 2, "powerMW": -1, "speedMultiplier": 1.0, "inputPorts": 3, "outputPorts": 3 },
+        { "versionId": "v2", "label": "Rail Modulator v.2 (5-Way)", "heatLoad": 4, "powerMW": -2, "speedMultiplier": 1.0, "inputPorts": 5, "outputPorts": 5 }
+      ]
+    },
+    {
+      "id": "rail-connector-4way",
+      "name": "4-Way Rail Connector",
+      "category": "logistics",
+      "color": "#0ea5e9",
+      "footprint": { "width": 1, "height": 1 },
+      "versions": [
+        { "versionId": "v1", "label": "4-Way Rail Connector v.1", "heatLoad": 2, "powerMW": -1, "speedMultiplier": 1.0, "inputPorts": 4, "outputPorts": 4 }
+      ]
+    },
+    {
+      "id": "rail-connector-circle",
+      "name": "Circular Rail Connector",
+      "category": "logistics",
+      "color": "#22d3ee",
+      "footprint": { "width": 2, "height": 2 },
+      "versions": [
+        { "versionId": "v1", "label": "Circular Rail Connector v.1", "heatLoad": 3, "powerMW": -2, "speedMultiplier": 1.0, "inputPorts": 6, "outputPorts": 6 }
+      ]
+    },
+    {
+      "id": "defense-turret",
+      "name": "Defense Turret",
+      "category": "defense",
+      "color": "#f43f5e",
+      "footprint": { "width": 1, "height": 1 },
+      "versions": [
+        { "versionId": "v1", "label": "Defense Turret v.1", "heatLoad": 15, "powerMW": -10, "speedMultiplier": 1.0, "inputPorts": 1, "outputPorts": 0, "footprint": { "width": 1, "height": 1 } },
+        { "versionId": "v2", "label": "Defense Turret v.2", "heatLoad": 35, "powerMW": -20, "speedMultiplier": 1.5, "inputPorts": 1, "outputPorts": 0, "footprint": { "width": 2, "height": 2 } }
+      ]
+    },
+    {
+      "id": "foundation-platform",
+      "name": "Foundation Platform",
+      "category": "structural",
+      "color": "#334155",
+      "footprint": { "width": 2, "height": 2 },
+      "versions": [
+        { "versionId": "v1", "label": "Foundation Platform v.1", "heatLoad": 0, "powerMW": 0, "speedMultiplier": 1.0, "inputPorts": 0, "outputPorts": 0 }
+      ]
+    }
+  ],
+  "rails": [
+    { "id": "rail-v1", "label": "Rail v.1 (120/m)", "version": "v.1", "speedPerMinute": 120, "lanes": 1, "isMultiRail": false, "color": "#38bdf8" },
+    { "id": "rail-v2", "label": "Rail v.2 (240/m)", "version": "v.2", "speedPerMinute": 240, "lanes": 1, "isMultiRail": false, "color": "#22c55e" },
+    { "id": "rail-v3", "label": "Rail v.3 (480/m)", "version": "v.3", "speedPerMinute": 480, "lanes": 1, "isMultiRail": false, "color": "#f59e0b" },
+    { "id": "multirail-3", "label": "Multirail 3 (720/m)", "version": "multi-3", "speedPerMinute": 240, "lanes": 3, "isMultiRail": true, "color": "#a855f7" },
+    { "id": "multirail-5", "label": "Multirail 5 (1200/m)", "version": "multi-5", "speedPerMinute": 240, "lanes": 5, "isMultiRail": true, "color": "#ec4899" }
+  ],
+  "items": [
+    { "id": "titanium-ore", "name": "Titanium Ore", "category": "raw" },
+    { "id": "wolfram-ore", "name": "Wolfram Ore", "category": "raw" },
+    { "id": "calcium-ore", "name": "Calcium Ore", "category": "raw" },
+    { "id": "helium-3", "name": "Helium-3", "category": "fluid" },
+    { "id": "sulfur", "name": "Sulfur", "category": "raw" },
+    { "id": "crude-oil", "name": "Crude Oil", "category": "fluid" },
+    { "id": "ignitium", "name": "Ignitium", "category": "raw" },
+    { "id": "meteor-heart", "name": "Meteor Heart", "category": "raw" },
+    { "id": "titanium-bar", "name": "Titanium Bar", "category": "refined" },
+    { "id": "wolfram-bar", "name": "Wolfram Bar", "category": "refined" },
+    { "id": "calcium-block", "name": "Calcium Block", "category": "refined" },
+    { "id": "ceramics", "name": "Ceramics", "category": "refined" },
+    { "id": "synthetic-silicon", "name": "Synthetic Silicon", "category": "refined" },
+    { "id": "titanium-plate", "name": "Titanium Plate", "category": "component" },
+    { "id": "wolfram-wire", "name": "Wolfram Wire", "category": "component" },
+    { "id": "electronics", "name": "Electronics", "category": "component" },
+    { "id": "valves", "name": "Valves", "category": "component" },
+    { "id": "batteries", "name": "Batteries", "category": "component" },
+    { "id": "hardening-agent", "name": "Hardening Agent", "category": "component" },
+    { "id": "turbines", "name": "Turbines", "category": "advanced" },
+    { "id": "accumulators", "name": "Accumulators", "category": "advanced" },
+    { "id": "reinforced-housing", "name": "Reinforced Housing", "category": "advanced" },
+    { "id": "ubertitanium", "name": "UberTitanium", "category": "advanced" },
+    { "id": "goethite-ore", "name": "Goethite Ore", "category": "raw" },
+    { "id": "wolfram-powder", "name": "Wolfram Powder", "category": "refined" },
+    { "id": "calcium-powder", "name": "Calcium Powder", "category": "refined" },
+    { "id": "calcite-sheets", "name": "Calcite Sheets", "category": "refined" },
+    { "id": "glass", "name": "Glass", "category": "refined" },
+    { "id": "chemicals", "name": "Chemicals", "category": "fluid" },
+    { "id": "sulfuric-acid", "name": "Sulfuric Acid", "category": "fluid" },
+    { "id": "pressurized-helium", "name": "Pressurized Helium", "category": "fluid" },
+    { "id": "liquid-helium", "name": "Liquid Helium", "category": "fluid" },
+    { "id": "refined-oil", "name": "Refined Oil", "category": "fluid" },
+    { "id": "goethite-ingot", "name": "Goethite Ingot", "category": "refined" },
+    { "id": "goethite-powder", "name": "Goethite Powder", "category": "refined" },
+    { "id": "synthetic-resin", "name": "Synthetic Resin", "category": "refined" },
+    { "id": "epoxy", "name": "Epoxy", "category": "refined" },
+    { "id": "organic-compound", "name": "Organic Compound", "category": "refined" },
+    { "id": "plastic", "name": "Plastic", "category": "refined" },
+    { "id": "aerogel", "name": "Aerogel", "category": "refined" },
+    { "id": "basic-fuel", "name": "Basic Fuel", "category": "fluid" },
+    { "id": "basic-building-material", "name": "Basic Building Material", "category": "component" },
+    { "id": "titanium-rod", "name": "Titanium Rod", "category": "component" },
+    { "id": "titanium-sheet", "name": "Titanium Sheet", "category": "component" },
+    { "id": "titanium-beam", "name": "Titanium Beam", "category": "component" },
+    { "id": "wolfram-plate", "name": "Wolfram Plate", "category": "component" },
+    { "id": "titanium-housing", "name": "Titanium Housing", "category": "component" },
+    { "id": "heat-resistant-sheet", "name": "Heat Resistant Sheet", "category": "component" },
+    { "id": "tube", "name": "Tube", "category": "component" },
+    { "id": "rotor", "name": "Rotor", "category": "component" },
+    { "id": "stator", "name": "Stator", "category": "component" },
+    { "id": "inductor", "name": "Inductor", "category": "component" },
+    { "id": "stabilizer", "name": "Stabilizer", "category": "component" },
+    { "id": "applicator", "name": "Applicator", "category": "component" },
+    { "id": "supermagnet", "name": "Supermagnet", "category": "component" },
+    { "id": "impeller", "name": "Impeller", "category": "component" },
+    { "id": "nozzle", "name": "Nozzle", "category": "component" },
+    { "id": "electromagnetic-coil", "name": "Electromagnetic Coil", "category": "component" },
+    { "id": "pump", "name": "Pump", "category": "component" },
+    { "id": "nanofibre", "name": "Nanofibre", "category": "component" },
+    { "id": "lens", "name": "Lens", "category": "component" },
+    { "id": "intermediate-building-material", "name": "Intermediate Building Material", "category": "component" },
+    { "id": "pistol-ammo", "name": "Pistol Ammo", "category": "component" },
+    { "id": "standard-ammo", "name": "Standard Ammo", "category": "component" },
+    { "id": "shotgun-ammo", "name": "Shotgun Ammo", "category": "component" },
+    { "id": "heavy-ammo", "name": "Heavy Ammo", "category": "component" },
+    { "id": "generator", "name": "Generator", "category": "advanced" },
+    { "id": "electromagnet", "name": "Electromagnet", "category": "advanced" },
+    { "id": "pressure-tank", "name": "Pressure Tank", "category": "advanced" },
+    { "id": "resonator", "name": "Resonator", "category": "advanced" },
+    { "id": "condenser", "name": "Condenser", "category": "advanced" },
+    { "id": "laser-emitter", "name": "Laser Emitter", "category": "advanced" },
+    { "id": "scanner", "name": "Scanner", "category": "advanced" },
+    { "id": "ion-injector", "name": "Ion Injector", "category": "advanced" },
+    { "id": "quartz-ore", "name": "Quartz Ore", "category": "raw" },
+    { "id": "star-tears", "name": "Star Tears", "category": "raw" },
+    { "id": "oxallop", "name": "Oxallop", "category": "raw" },
+    { "id": "sulheart", "name": "Sulheart", "category": "raw" },
+    { "id": "glowcap", "name": "Glowcap", "category": "raw" },
+    { "id": "prism-herb", "name": "Prism Herb", "category": "raw" },
+    { "id": "grubbler", "name": "Grubbler", "category": "raw" },
+    { "id": "coralion-egg", "name": "Coralion Egg", "category": "raw" },
+    { "id": "coralion-meat", "name": "Coralion Meat", "category": "raw" },
+    { "id": "hydrobulb", "name": "Hydrobulb", "category": "raw" },
+    { "id": "polifruit", "name": "Polifruit", "category": "raw" },
+    { "id": "figler", "name": "Figler", "category": "raw" },
+    { "id": "hydrolite", "name": "Hydrolite", "category": "raw" },
+    { "id": "titanoferrite-ingot", "name": "Titanoferrite Ingot", "category": "refined" },
+    { "id": "wolfram-steel-ingot", "name": "Wolfram Steel Ingot", "category": "refined" },
+    { "id": "goethite-lattice", "name": "Goethite Lattice", "category": "advanced" },
+    { "id": "elementary-building-material", "name": "Elementary Building Material", "category": "component" },
+    { "id": "quartz-building-material", "name": "Quartz Building Material", "category": "advanced" },
+    { "id": "biofilament", "name": "Biofilament", "category": "component" },
+    { "id": "uberfilament", "name": "Uberfilament", "category": "advanced" },
+    { "id": "pseudorubber-insulator", "name": "Pseudorubber Insulator", "category": "component" },
+    { "id": "reinforced-frame", "name": "Reinforced Frame", "category": "advanced" },
+    { "id": "heat-shield", "name": "Heat Shield", "category": "advanced" },
+    { "id": "scaffolding", "name": "Scaffolding", "category": "component" },
+    { "id": "superconductor", "name": "Superconductor", "category": "advanced" },
+    { "id": "arc-reactor", "name": "Arc Reactor", "category": "advanced" },
+    { "id": "antimatter-generator", "name": "Antimatter Generator", "category": "advanced" },
+    { "id": "aqua-bar", "name": "Aqua Bar", "category": "consumable" },
+    { "id": "aqua-fluid", "name": "Aqua Fluid", "category": "consumable" },
+    { "id": "aqua-gel", "name": "Aqua Gel", "category": "consumable" },
+    { "id": "aqua-chew", "name": "Aqua Chew", "category": "consumable" },
+    { "id": "aqua-block-capsules", "name": "Aqua Block Capsules", "category": "consumable" },
+    { "id": "aqua-stim-shards", "name": "Aqua Stim Shards", "category": "consumable" },
+    { "id": "calorie-bar", "name": "Calorie Bar", "category": "consumable" },
+    { "id": "calorie-fluid", "name": "Calorie Fluid", "category": "consumable" },
+    { "id": "calorie-gel", "name": "Calorie Gel", "category": "consumable" },
+    { "id": "calorie-chew", "name": "Calorie Chew", "category": "consumable" },
+    { "id": "calorie-block-capsules", "name": "Calorie Block Capsules", "category": "consumable" },
+    { "id": "calorie-stim-shards", "name": "Calorie Stim Shards", "category": "consumable" },
+    { "id": "nutri-bar", "name": "Nutri Bar", "category": "consumable" },
+    { "id": "nutri-fluid", "name": "Nutri Fluid", "category": "consumable" },
+    { "id": "nutri-gel", "name": "Nutri Gel", "category": "consumable" },
+    { "id": "nutri-chew", "name": "Nutri Chew", "category": "consumable" },
+    { "id": "nutri-block-capsules", "name": "Nutri Block Capsules", "category": "consumable" },
+    { "id": "nutri-stim-shards", "name": "Nutri Stim Shards", "category": "consumable" },
+    { "id": "polisnack", "name": "Polisnack", "category": "consumable" },
+    { "id": "clear-capsules", "name": "Clear Capsules", "category": "consumable" },
+    { "id": "energy-boost-capsules", "name": "Energy Boost Capsules", "category": "consumable" },
+    { "id": "energy-boost-chew", "name": "Energy Boost Chew", "category": "consumable" },
+    { "id": "energy-stim-shards", "name": "Energy Stim Shards", "category": "consumable" },
+    { "id": "health-shards", "name": "Health Shards", "category": "consumable" },
+    { "id": "star-bites", "name": "Star Bites", "category": "consumable" },
+    { "id": "regen-capsules", "name": "Regen Capsules", "category": "consumable" },
+    { "id": "sulbon", "name": "Sulbon", "category": "consumable" },
+    { "id": "antidote-fluid", "name": "Antidote Fluid", "category": "consumable" },
+    { "id": "antidote-gel", "name": "Antidote Gel", "category": "consumable" },
+    { "id": "antidote-shards", "name": "Antidote Shards", "category": "consumable" },
+    { "id": "corrosion-res-plasm", "name": "Corrosion Res Plasm", "category": "consumable" },
+    { "id": "drain-res-plasm", "name": "Drain Res Plasm", "category": "consumable" },
+    { "id": "infection-res-plasm", "name": "Infection Res Plasm", "category": "consumable" },
+    { "id": "termo-res-plasm", "name": "Termo Res Plasm", "category": "consumable" },
+    { "id": "anti-radiation-covers", "name": "Anti-Radiation Covers", "category": "consumable" },
+    { "id": "launcher-ammo", "name": "Launcher Ammo", "category": "equipment" },
+    { "id": "frag-grenade", "name": "Frag Grenade", "category": "equipment" },
+    { "id": "incendiary-grenade", "name": "Incendiary Grenade", "category": "equipment" },
+    { "id": "mar-9-phantom", "name": "MAR-9 \"Phantom\"", "category": "equipment" },
+    { "id": "m175-grim", "name": "M175 \"GRIM\"", "category": "equipment" },
+    { "id": "slams-12", "name": "SLAMS-12", "category": "equipment" },
+    { "id": "grenade-launcher", "name": "Grenade Launcher", "category": "equipment" },
+    { "id": "lem-module", "name": "LEM Module", "category": "equipment" },
+    { "id": "data-points", "name": "Data Points", "category": "equipment" },
+    { "id": "war-bonds", "name": "War Bonds", "category": "equipment" }
+  ],
+  "recipes": [
+    {
+      "id": "mine-titanium",
+      "name": "Extract Titanium Ore",
+      "buildingIds": ["ore-excavator", "laser-drill", "sonic-drill"],
+      "inputs": [],
+      "outputs": [{ "itemId": "titanium-ore", "perMinute": 120 }]
+    },
+    {
+      "id": "mine-wolfram",
+      "name": "Extract Wolfram Ore",
+      "buildingIds": ["ore-excavator", "laser-drill", "sonic-drill"],
+      "inputs": [],
+      "outputs": [{ "itemId": "wolfram-ore", "perMinute": 90 }]
+    },
+    {
+      "id": "mine-calcium",
+      "name": "Extract Calcium Ore",
+      "buildingIds": ["ore-excavator", "laser-drill", "sonic-drill"],
+      "inputs": [],
+      "outputs": [{ "itemId": "calcium-ore", "perMinute": 120 }]
+    },
+    {
+      "id": "extract-helium-3",
+      "name": "Extract Helium-3",
+      "buildingIds": ["helium-extractor"],
+      "inputs": [],
+      "outputs": [{ "itemId": "helium-3", "perMinute": 120 }]
+    },
+    {
+      "id": "extract-sulfur",
+      "name": "Extract Sulfur",
+      "buildingIds": ["sulfur-extractor"],
+      "inputs": [],
+      "outputs": [{ "itemId": "sulfur", "perMinute": 90 }]
+    },
+    {
+      "id": "extract-oil",
+      "name": "Extract Crude Oil",
+      "buildingIds": ["oil-extractor"],
+      "inputs": [],
+      "outputs": [{ "itemId": "crude-oil", "perMinute": 120 }]
+    },
+    {
+      "id": "smelt-titanium-bar",
+      "name": "Smelt Titanium Bar",
+      "buildingIds": ["smelter", "pyro-forge"],
+      "inputs": [{ "itemId": "titanium-ore", "perMinute": 60 }],
+      "outputs": [{ "itemId": "titanium-bar", "perMinute": 30 }]
+    },
+    {
+      "id": "smelt-wolfram-bar",
+      "name": "Smelt Wolfram Bar",
+      "buildingIds": ["smelter", "pyro-forge"],
+      "inputs": [{ "itemId": "wolfram-ore", "perMinute": 60 }],
+      "outputs": [{ "itemId": "wolfram-bar", "perMinute": 30 }]
+    },
+    {
+      "id": "smelt-calcium-block",
+      "name": "Refine Calcium Block",
+      "buildingIds": ["smelter"],
+      "inputs": [{ "itemId": "calcium-ore", "perMinute": 60 }],
+      "outputs": [{ "itemId": "calcium-block", "perMinute": 40 }]
+    },
+    {
+      "id": "refine-ceramics",
+      "name": "Produce Ceramics",
+      "buildingIds": ["furnace", "refinery", "pyro-forge"],
+      "inputs": [{ "itemId": "calcium-block", "perMinute": 40 }, { "itemId": "helium-3", "perMinute": 30 }],
+      "outputs": [{ "itemId": "ceramics", "perMinute": 30 }]
+    },
+    {
+      "id": "refine-synthetic-silicon",
+      "name": "Synthesize Silicon",
+      "buildingIds": ["refinery", "compounder"],
+      "inputs": [{ "itemId": "calcium-ore", "perMinute": 60 }, { "itemId": "sulfur", "perMinute": 30 }],
+      "outputs": [{ "itemId": "synthetic-silicon", "perMinute": 30 }]
+    },
+    {
+      "id": "compound-hardening-agent",
+      "name": "Compound Hardening Agent",
+      "buildingIds": ["compounder", "chemical-generator"],
+      "inputs": [{ "itemId": "crude-oil", "perMinute": 60 }, { "itemId": "sulfur", "perMinute": 30 }],
+      "outputs": [{ "itemId": "hardening-agent", "perMinute": 40 }]
+    },
+    {
+      "id": "fab-titanium-plate",
+      "name": "Fabricate Titanium Plate",
+      "buildingIds": ["fabricator", "mega-press"],
+      "inputs": [{ "itemId": "titanium-bar", "perMinute": 30 }],
+      "outputs": [{ "itemId": "titanium-plate", "perMinute": 20 }]
+    },
+    {
+      "id": "fab-wolfram-wire",
+      "name": "Fabricate Wolfram Wire",
+      "buildingIds": ["fabricator", "basic-item-printer"],
+      "inputs": [{ "itemId": "wolfram-bar", "perMinute": 20 }],
+      "outputs": [{ "itemId": "wolfram-wire", "perMinute": 40 }]
+    },
+    {
+      "id": "assemble-electronics",
+      "name": "Assemble Electronics",
+      "buildingIds": ["assembler", "fabricator"],
+      "inputs": [{ "itemId": "synthetic-silicon", "perMinute": 20 }, { "itemId": "wolfram-wire", "perMinute": 40 }],
+      "outputs": [{ "itemId": "electronics", "perMinute": 20 }]
+    },
+    {
+      "id": "assemble-valves",
+      "name": "Assemble Valves",
+      "buildingIds": ["assembler", "mega-press"],
+      "inputs": [{ "itemId": "titanium-plate", "perMinute": 20 }, { "itemId": "ceramics", "perMinute": 20 }],
+      "outputs": [{ "itemId": "valves", "perMinute": 15 }]
+    },
+    {
+      "id": "assemble-batteries",
+      "name": "Assemble Batteries",
+      "buildingIds": ["assembler", "facturer"],
+      "inputs": [{ "itemId": "electronics", "perMinute": 20 }, { "itemId": "sulfur", "perMinute": 30 }],
+      "outputs": [{ "itemId": "batteries", "perMinute": 15 }]
+    },
+    {
+      "id": "press-turbines",
+      "name": "Manufacture Turbines",
+      "buildingIds": ["mega-press", "facturer"],
+      "inputs": [{ "itemId": "titanium-plate", "perMinute": 40 }, { "itemId": "valves", "perMinute": 15 }],
+      "outputs": [{ "itemId": "turbines", "perMinute": 10 }]
+    },
+    {
+      "id": "assemble-accumulators",
+      "name": "Assemble Accumulators",
+      "buildingIds": ["facturer", "assembler"],
+      "inputs": [{ "itemId": "batteries", "perMinute": 20 }, { "itemId": "electronics", "perMinute": 20 }],
+      "outputs": [{ "itemId": "accumulators", "perMinute": 10 }]
+    },
+    {
+      "id": "forge-ubertitanium",
+      "name": "Forge UberTitanium",
+      "buildingIds": ["pyro-forge", "mega-press"],
+      "inputs": [{ "itemId": "titanium-bar", "perMinute": 60 }, { "itemId": "hardening-agent", "perMinute": 40 }],
+      "outputs": [{ "itemId": "ubertitanium", "perMinute": 20 }]
+    },
+    {
+      "id": "press-reinforced-housing",
+      "name": "Press Reinforced Housing",
+      "buildingIds": ["mega-press", "facturer"],
+      "inputs": [{ "itemId": "ubertitanium", "perMinute": 20 }, { "itemId": "ceramics", "perMinute": 30 }],
+      "outputs": [{ "itemId": "reinforced-housing", "perMinute": 10 }]
+    },
+    {
+      "id": "drill-goethite",
+      "name": "Extract Goethite Ore",
+      "buildingIds": ["laser-drill", "sonic-drill"],
+      "inputs": [],
+      "outputs": [{ "itemId": "goethite-ore", "perMinute": 15 }]
+    },
+    {
+      "id": "furnace-wolfram-powder",
+      "name": "Mill Wolfram Powder",
+      "buildingIds": ["furnace"],
+      "inputs": [{ "itemId": "wolfram-bar", "perMinute": 30 }],
+      "outputs": [{ "itemId": "wolfram-powder", "perMinute": 90 }]
+    },
+    {
+      "id": "furnace-calcium-powder",
+      "name": "Mill Calcium Powder",
+      "buildingIds": ["furnace"],
+      "inputs": [{ "itemId": "calcium-block", "perMinute": 20 }],
+      "outputs": [{ "itemId": "calcium-powder", "perMinute": 60 }]
+    },
+    {
+      "id": "fab-calcite-sheets",
+      "name": "Fabricate Calcite Sheets",
+      "buildingIds": ["fabricator"],
+      "inputs": [{ "itemId": "calcium-block", "perMinute": 30 }],
+      "outputs": [{ "itemId": "calcite-sheets", "perMinute": 60 }]
+    },
+    {
+      "id": "furnace-glass",
+      "name": "Fuse Glass",
+      "buildingIds": ["furnace"],
+      "inputs": [{ "itemId": "helium-3", "perMinute": 20 }, { "itemId": "calcium-powder", "perMinute": 40 }],
+      "outputs": [{ "itemId": "glass", "perMinute": 20 }]
+    },
+    {
+      "id": "furnace-chemicals",
+      "name": "Synthesize Chemicals",
+      "buildingIds": ["furnace", "chemical-generator"],
+      "inputs": [
+        { "itemId": "synthetic-silicon", "perMinute": 30 },
+        { "itemId": "wolfram-powder", "perMinute": 90 },
+        { "itemId": "helium-3", "perMinute": 30 }
+      ],
+      "outputs": [{ "itemId": "chemicals", "perMinute": 60 }]
+    },
+    {
+      "id": "refine-sulfuric-acid",
+      "name": "Refine Sulfuric Acid",
+      "buildingIds": ["refinery", "chemical-generator"],
+      "inputs": [{ "itemId": "sulfur", "perMinute": 240 }, { "itemId": "chemicals", "perMinute": 120 }],
+      "outputs": [{ "itemId": "sulfuric-acid", "perMinute": 120 }]
+    },
+    {
+      "id": "refine-pressurized-helium",
+      "name": "Pressurize Helium",
+      "buildingIds": ["refinery"],
+      "inputs": [{ "itemId": "helium-3", "perMinute": 30 }, { "itemId": "sulfur", "perMinute": 30 }],
+      "outputs": [{ "itemId": "pressurized-helium", "perMinute": 30 }]
+    },
+    {
+      "id": "compound-liquid-helium",
+      "name": "Liquefy Helium",
+      "buildingIds": ["compounder"],
+      "inputs": [{ "itemId": "pressurized-helium", "perMinute": 20 }, { "itemId": "hardening-agent", "perMinute": 20 }],
+      "outputs": [{ "itemId": "liquid-helium", "perMinute": 40 }]
+    },
+    {
+      "id": "refine-oil",
+      "name": "Refine Crude Oil",
+      "buildingIds": ["refinery"],
+      "inputs": [
+        { "itemId": "crude-oil", "perMinute": 10 },
+        { "itemId": "calcium-ore", "perMinute": 60 },
+        { "itemId": "titanium-ore", "perMinute": 60 }
+      ],
+      "outputs": [{ "itemId": "refined-oil", "perMinute": 100 }]
+    },
+    {
+      "id": "forge-goethite-ingot",
+      "name": "Forge Goethite Ingot",
+      "buildingIds": ["furnace", "pyro-forge"],
+      "inputs": [{ "itemId": "goethite-ore", "perMinute": 30 }],
+      "outputs": [{ "itemId": "goethite-ingot", "perMinute": 15 }]
+    },
+    {
+      "id": "compound-goethite-powder",
+      "name": "Compound Goethite Powder",
+      "buildingIds": ["compounder"],
+      "inputs": [
+        { "itemId": "goethite-ingot", "perMinute": 30 },
+        { "itemId": "pressurized-helium", "perMinute": 30 },
+        { "itemId": "calcium-powder", "perMinute": 30 }
+      ],
+      "outputs": [{ "itemId": "goethite-powder", "perMinute": 120 }]
+    },
+    {
+      "id": "compound-synthetic-resin",
+      "name": "Compound Synthetic Resin",
+      "buildingIds": ["compounder"],
+      "inputs": [
+        { "itemId": "hardening-agent", "perMinute": 20 },
+        { "itemId": "sulfuric-acid", "perMinute": 60 },
+        { "itemId": "calcite-sheets", "perMinute": 120 }
+      ],
+      "outputs": [{ "itemId": "synthetic-resin", "perMinute": 20 }]
+    },
+    {
+      "id": "compound-epoxy",
+      "name": "Compound Epoxy",
+      "buildingIds": ["compounder"],
+      "inputs": [
+        { "itemId": "liquid-helium", "perMinute": 20 },
+        { "itemId": "goethite-powder", "perMinute": 60 },
+        { "itemId": "synthetic-resin", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "epoxy", "perMinute": 40 }]
+    },
+    {
+      "id": "compound-organic-compound",
+      "name": "Compound Organic Compound",
+      "buildingIds": ["compounder"],
+      "inputs": [
+        { "itemId": "sulfuric-acid", "perMinute": 15 },
+        { "itemId": "refined-oil", "perMinute": 30 },
+        { "itemId": "epoxy", "perMinute": 15 }
+      ],
+      "outputs": [{ "itemId": "organic-compound", "perMinute": 45 }]
+    },
+    {
+      "id": "compound-plastic",
+      "name": "Synthesize Plastic",
+      "buildingIds": ["compounder"],
+      "inputs": [
+        { "itemId": "refined-oil", "perMinute": 18 },
+        { "itemId": "sulfuric-acid", "perMinute": 6 },
+        { "itemId": "chemicals", "perMinute": 6 }
+      ],
+      "outputs": [{ "itemId": "plastic", "perMinute": 30 }]
+    },
+    {
+      "id": "compound-aerogel",
+      "name": "Compound Aerogel",
+      "buildingIds": ["compounder"],
+      "inputs": [
+        { "itemId": "goethite-powder", "perMinute": 40 },
+        { "itemId": "calcium-powder", "perMinute": 60 },
+        { "itemId": "liquid-helium", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "aerogel", "perMinute": 20 }]
+    },
+    {
+      "id": "compound-basic-fuel",
+      "name": "Compound Basic Fuel",
+      "buildingIds": ["compounder"],
+      "inputs": [
+        { "itemId": "wolfram-powder", "perMinute": 40 },
+        { "itemId": "goethite-powder", "perMinute": 20 },
+        { "itemId": "liquid-helium", "perMinute": 40 }
+      ],
+      "outputs": [{ "itemId": "basic-fuel", "perMinute": 10 }]
+    },
+    {
+      "id": "fab-basic-building-material",
+      "name": "Fabricate Basic Building Material",
+      "buildingIds": ["fabricator", "basic-item-printer"],
+      "inputs": [{ "itemId": "titanium-bar", "perMinute": 30 }, { "itemId": "wolfram-bar", "perMinute": 30 }],
+      "outputs": [{ "itemId": "basic-building-material", "perMinute": 300 }]
+    },
+    {
+      "id": "fab-titanium-rod",
+      "name": "Fabricate Titanium Rod",
+      "buildingIds": ["fabricator"],
+      "inputs": [{ "itemId": "titanium-bar", "perMinute": 30 }],
+      "outputs": [{ "itemId": "titanium-rod", "perMinute": 30 }]
+    },
+    {
+      "id": "fab-titanium-sheet",
+      "name": "Fabricate Titanium Sheet",
+      "buildingIds": ["fabricator"],
+      "inputs": [{ "itemId": "titanium-bar", "perMinute": 30 }],
+      "outputs": [{ "itemId": "titanium-sheet", "perMinute": 60 }]
+    },
+    {
+      "id": "fab-titanium-beam",
+      "name": "Fabricate Titanium Beam",
+      "buildingIds": ["fabricator"],
+      "inputs": [{ "itemId": "titanium-bar", "perMinute": 20 }],
+      "outputs": [{ "itemId": "titanium-beam", "perMinute": 60 }]
+    },
+    {
+      "id": "fab-wolfram-plate",
+      "name": "Fabricate Wolfram Plate",
+      "buildingIds": ["fabricator"],
+      "inputs": [{ "itemId": "wolfram-bar", "perMinute": 60 }],
+      "outputs": [{ "itemId": "wolfram-plate", "perMinute": 60 }]
+    },
+    {
+      "id": "furnace-titanium-housing",
+      "name": "Cast Titanium Housing",
+      "buildingIds": ["furnace"],
+      "inputs": [{ "itemId": "titanium-beam", "perMinute": 30 }, { "itemId": "titanium-sheet", "perMinute": 60 }],
+      "outputs": [{ "itemId": "titanium-housing", "perMinute": 30 }]
+    },
+    {
+      "id": "furnace-heat-resistant-sheet",
+      "name": "Fuse Heat Resistant Sheet",
+      "buildingIds": ["furnace"],
+      "inputs": [
+        { "itemId": "wolfram-plate", "perMinute": 15 },
+        { "itemId": "titanium-sheet", "perMinute": 30 },
+        { "itemId": "glass", "perMinute": 15 }
+      ],
+      "outputs": [{ "itemId": "heat-resistant-sheet", "perMinute": 15 }]
+    },
+    {
+      "id": "fab-tube",
+      "name": "Fabricate Tube",
+      "buildingIds": ["fabricator"],
+      "inputs": [{ "itemId": "titanium-rod", "perMinute": 30 }, { "itemId": "titanium-sheet", "perMinute": 30 }],
+      "outputs": [{ "itemId": "tube", "perMinute": 60 }]
+    },
+    {
+      "id": "fab-rotor",
+      "name": "Fabricate Rotor",
+      "buildingIds": ["fabricator"],
+      "inputs": [{ "itemId": "titanium-rod", "perMinute": 20 }, { "itemId": "wolfram-wire", "perMinute": 20 }],
+      "outputs": [{ "itemId": "rotor", "perMinute": 10 }]
+    },
+    {
+      "id": "fab-stator",
+      "name": "Fabricate Stator",
+      "buildingIds": ["fabricator"],
+      "inputs": [{ "itemId": "titanium-housing", "perMinute": 40 }, { "itemId": "wolfram-wire", "perMinute": 20 }],
+      "outputs": [{ "itemId": "stator", "perMinute": 20 }]
+    },
+    {
+      "id": "furnace-inductor",
+      "name": "Bake Inductor",
+      "buildingIds": ["furnace"],
+      "inputs": [
+        { "itemId": "tube", "perMinute": 40 },
+        { "itemId": "wolfram-wire", "perMinute": 20 },
+        { "itemId": "ceramics", "perMinute": 40 }
+      ],
+      "outputs": [{ "itemId": "inductor", "perMinute": 20 }]
+    },
+    {
+      "id": "fab-stabilizer",
+      "name": "Fabricate Stabilizer",
+      "buildingIds": ["fabricator"],
+      "inputs": [{ "itemId": "rotor", "perMinute": 20 }, { "itemId": "titanium-rod", "perMinute": 40 }],
+      "outputs": [{ "itemId": "stabilizer", "perMinute": 20 }]
+    },
+    {
+      "id": "fab-applicator",
+      "name": "Fabricate Applicator",
+      "buildingIds": ["fabricator"],
+      "inputs": [{ "itemId": "tube", "perMinute": 120 }, { "itemId": "glass", "perMinute": 30 }],
+      "outputs": [{ "itemId": "applicator", "perMinute": 15 }]
+    },
+    {
+      "id": "furnace-supermagnet",
+      "name": "Fuse Supermagnet",
+      "buildingIds": ["furnace"],
+      "inputs": [
+        { "itemId": "sulfuric-acid", "perMinute": 80 },
+        { "itemId": "wolfram-plate", "perMinute": 80 },
+        { "itemId": "chemicals", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "supermagnet", "perMinute": 20 }]
+    },
+    {
+      "id": "press-impeller",
+      "name": "Press Impeller",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "titanium-rod", "perMinute": 30 },
+        { "itemId": "heat-resistant-sheet", "perMinute": 30 },
+        { "itemId": "wolfram-plate", "perMinute": 15 },
+        { "itemId": "stabilizer", "perMinute": 15 }
+      ],
+      "outputs": [{ "itemId": "impeller", "perMinute": 15 }]
+    },
+    {
+      "id": "press-nozzle",
+      "name": "Press Nozzle",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "heat-resistant-sheet", "perMinute": 24 },
+        { "itemId": "helium-3", "perMinute": 12 },
+        { "itemId": "stabilizer", "perMinute": 24 }
+      ],
+      "outputs": [{ "itemId": "nozzle", "perMinute": 12 }]
+    },
+    {
+      "id": "press-electromagnetic-coil",
+      "name": "Press Electromagnetic Coil",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "inductor", "perMinute": 15 },
+        { "itemId": "pressurized-helium", "perMinute": 15 },
+        { "itemId": "wolfram-plate", "perMinute": 15 },
+        { "itemId": "supermagnet", "perMinute": 15 }
+      ],
+      "outputs": [{ "itemId": "electromagnetic-coil", "perMinute": 15 }]
+    },
+    {
+      "id": "press-pump",
+      "name": "Press Pump",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "valves", "perMinute": 6 },
+        { "itemId": "turbines", "perMinute": 6 },
+        { "itemId": "impeller", "perMinute": 6 },
+        { "itemId": "sulfuric-acid", "perMinute": 6 }
+      ],
+      "outputs": [{ "itemId": "pump", "perMinute": 6 }]
+    },
+    {
+      "id": "compound-nanofibre",
+      "name": "Spin Nanofibre",
+      "buildingIds": ["compounder"],
+      "inputs": [
+        { "itemId": "tube", "perMinute": 200 },
+        { "itemId": "liquid-helium", "perMinute": 50 },
+        { "itemId": "wolfram-wire", "perMinute": 80 }
+      ],
+      "outputs": [{ "itemId": "nanofibre", "perMinute": 20 }]
+    },
+    {
+      "id": "compound-lens",
+      "name": "Polish Lens",
+      "buildingIds": ["compounder"],
+      "inputs": [
+        { "itemId": "glass", "perMinute": 60 },
+        { "itemId": "hardening-agent", "perMinute": 36 },
+        { "itemId": "synthetic-resin", "perMinute": 24 }
+      ],
+      "outputs": [{ "itemId": "lens", "perMinute": 6 }]
+    },
+    {
+      "id": "press-intermediate-building-material",
+      "name": "Press Intermediate Building Material",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "basic-building-material", "perMinute": 400 },
+        { "itemId": "inductor", "perMinute": 20 },
+        { "itemId": "glass", "perMinute": 20 },
+        { "itemId": "titanium-housing", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "intermediate-building-material", "perMinute": 250 }]
+    },
+    {
+      "id": "fab-pistol-ammo",
+      "name": "Fabricate Pistol Ammo",
+      "buildingIds": ["fabricator", "basic-item-printer"],
+      "inputs": [{ "itemId": "basic-building-material", "perMinute": 210 }],
+      "outputs": [{ "itemId": "pistol-ammo", "perMinute": 375 }]
+    },
+    {
+      "id": "press-standard-ammo",
+      "name": "Press Standard Ammo",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "basic-building-material", "perMinute": 180 },
+        { "itemId": "wolfram-powder", "perMinute": 40 }
+      ],
+      "outputs": [{ "itemId": "standard-ammo", "perMinute": 200 }]
+    },
+    {
+      "id": "press-shotgun-ammo",
+      "name": "Press Shotgun Ammo",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "basic-building-material", "perMinute": 200 },
+        { "itemId": "calcium-powder", "perMinute": 60 }
+      ],
+      "outputs": [{ "itemId": "shotgun-ammo", "perMinute": 150 }]
+    },
+    {
+      "id": "press-heavy-ammo",
+      "name": "Press Heavy Ammo",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "basic-building-material", "perMinute": 240 },
+        { "itemId": "titanium-rod", "perMinute": 60 }
+      ],
+      "outputs": [{ "itemId": "heavy-ammo", "perMinute": 150 }]
+    },
+    {
+      "id": "assemble-generator",
+      "name": "Assemble Generator",
+      "buildingIds": ["assembler"],
+      "inputs": [
+        { "itemId": "turbines", "perMinute": 60 },
+        { "itemId": "batteries", "perMinute": 60 },
+        { "itemId": "nozzle", "perMinute": 60 }
+      ],
+      "outputs": [{ "itemId": "generator", "perMinute": 60 }]
+    },
+    {
+      "id": "assemble-electromagnet",
+      "name": "Assemble Electromagnet",
+      "buildingIds": ["assembler"],
+      "inputs": [
+        { "itemId": "electromagnetic-coil", "perMinute": 36 },
+        { "itemId": "synthetic-resin", "perMinute": 36 },
+        { "itemId": "accumulators", "perMinute": 24 }
+      ],
+      "outputs": [{ "itemId": "electromagnet", "perMinute": 12 }]
+    },
+    {
+      "id": "assemble-pressure-tank",
+      "name": "Assemble Pressure Tank",
+      "buildingIds": ["assembler"],
+      "inputs": [
+        { "itemId": "heat-resistant-sheet", "perMinute": 25 },
+        { "itemId": "titanium-housing", "perMinute": 15 },
+        { "itemId": "pump", "perMinute": 15 },
+        { "itemId": "valves", "perMinute": 10 }
+      ],
+      "outputs": [{ "itemId": "pressure-tank", "perMinute": 5 }]
+    },
+    {
+      "id": "assemble-resonator",
+      "name": "Assemble Resonator",
+      "buildingIds": ["assembler"],
+      "inputs": [
+        { "itemId": "accumulators", "perMinute": 5 },
+        { "itemId": "generator", "perMinute": 10 },
+        { "itemId": "liquid-helium", "perMinute": 10 }
+      ],
+      "outputs": [{ "itemId": "resonator", "perMinute": 5 }]
+    },
+    {
+      "id": "assemble-condenser",
+      "name": "Assemble Condenser",
+      "buildingIds": ["assembler"],
+      "inputs": [
+        { "itemId": "resonator", "perMinute": 4 },
+        { "itemId": "synthetic-resin", "perMinute": 12 },
+        { "itemId": "nanofibre", "perMinute": 32 },
+        { "itemId": "pump", "perMinute": 12 }
+      ],
+      "outputs": [{ "itemId": "condenser", "perMinute": 4 }]
+    },
+    {
+      "id": "assemble-laser-emitter",
+      "name": "Assemble Laser Emitter",
+      "buildingIds": ["assembler"],
+      "inputs": [
+        { "itemId": "lens", "perMinute": 20 },
+        { "itemId": "resonator", "perMinute": 10 },
+        { "itemId": "electromagnetic-coil", "perMinute": 60 }
+      ],
+      "outputs": [{ "itemId": "laser-emitter", "perMinute": 10 }]
+    },
+    {
+      "id": "assemble-scanner",
+      "name": "Assemble Scanner",
+      "buildingIds": ["assembler"],
+      "inputs": [
+        { "itemId": "lens", "perMinute": 120 },
+        { "itemId": "generator", "perMinute": 120 },
+        { "itemId": "stabilizer", "perMinute": 720 }
+      ],
+      "outputs": [{ "itemId": "scanner", "perMinute": 60 }]
+    },
+    {
+      "id": "compound-ion-injector",
+      "name": "Assemble Ion Injector",
+      "buildingIds": ["compounder", "facturer"],
+      "inputs": [
+        { "itemId": "applicator", "perMinute": 20 },
+        { "itemId": "electromagnet", "perMinute": 10 },
+        { "itemId": "pressure-tank", "perMinute": 5 }
+      ],
+      "outputs": [{ "itemId": "ion-injector", "perMinute": 5 }]
+    },
+    {
+      "id": "furnace-ceramics-alt",
+      "name": "Kiln Ceramics (Calcite)",
+      "buildingIds": ["furnace"],
+      "inputs": [{ "itemId": "calcite-sheets", "perMinute": 30 }, { "itemId": "wolfram-powder", "perMinute": 30 }],
+      "outputs": [{ "itemId": "ceramics", "perMinute": 60 }]
+    },
+    {
+      "id": "furnace-synthetic-silicon-alt",
+      "name": "Furnace Synthetic Silicon",
+      "buildingIds": ["furnace"],
+      "inputs": [
+        { "itemId": "calcium-powder", "perMinute": 60 },
+        { "itemId": "helium-3", "perMinute": 30 },
+        { "itemId": "ceramics", "perMinute": 60 }
+      ],
+      "outputs": [{ "itemId": "synthetic-silicon", "perMinute": 60 }]
+    },
+    {
+      "id": "furnace-electronics-alt",
+      "name": "Furnace Electronics",
+      "buildingIds": ["furnace"],
+      "inputs": [
+        { "itemId": "synthetic-silicon", "perMinute": 24 },
+        { "itemId": "inductor", "perMinute": 12 },
+        { "itemId": "stator", "perMinute": 12 }
+      ],
+      "outputs": [{ "itemId": "electronics", "perMinute": 12 }]
+    },
+    {
+      "id": "press-valves-alt",
+      "name": "Press Precision Valves",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "titanium-housing", "perMinute": 6 },
+        { "itemId": "titanium-beam", "perMinute": 18 },
+        { "itemId": "titanium-rod", "perMinute": 12 },
+        { "itemId": "nozzle", "perMinute": 6 }
+      ],
+      "outputs": [{ "itemId": "valves", "perMinute": 6 }]
+    },
+    {
+      "id": "press-batteries-alt",
+      "name": "Press Acid Batteries",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "inductor", "perMinute": 30 },
+        { "itemId": "electronics", "perMinute": 30 },
+        { "itemId": "sulfuric-acid", "perMinute": 15 }
+      ],
+      "outputs": [{ "itemId": "batteries", "perMinute": 15 }]
+    },
+    {
+      "id": "press-turbines-alt",
+      "name": "Press Impeller Turbines",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "impeller", "perMinute": 10 },
+        { "itemId": "stator", "perMinute": 10 },
+        { "itemId": "rotor", "perMinute": 20 },
+        { "itemId": "sulfuric-acid", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "turbines", "perMinute": 10 }]
+    },
+    {
+      "id": "assemble-accumulators-alt",
+      "name": "Assemble Stator Accumulators",
+      "buildingIds": ["assembler"],
+      "inputs": [
+        { "itemId": "electronics", "perMinute": 20 },
+        { "itemId": "stator", "perMinute": 10 },
+        { "itemId": "batteries", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "accumulators", "perMinute": 10 }]
+    },
+    {
+      "id": "forge-titanoferrite-ingot",
+      "name": "Forge Titanoferrite Ingot",
+      "buildingIds": ["pyro-forge"],
+      "inputs": [
+        { "itemId": "titanium-bar", "perMinute": 30 },
+        { "itemId": "goethite-ore", "perMinute": 30 }
+      ],
+      "outputs": [{ "itemId": "titanoferrite-ingot", "perMinute": 15 }]
+    },
+    {
+      "id": "forge-wolfram-steel-ingot",
+      "name": "Forge Wolfram Steel Ingot",
+      "buildingIds": ["pyro-forge"],
+      "inputs": [
+        { "itemId": "wolfram-bar", "perMinute": 30 },
+        { "itemId": "goethite-ore", "perMinute": 30 }
+      ],
+      "outputs": [{ "itemId": "wolfram-steel-ingot", "perMinute": 15 }]
+    },
+    {
+      "id": "facturer-goethite-lattice",
+      "name": "Fabricate Goethite Lattice",
+      "buildingIds": ["facturer", "assembler"],
+      "inputs": [
+        { "itemId": "goethite-ingot", "perMinute": 30 },
+        { "itemId": "titanoferrite-ingot", "perMinute": 20 },
+        { "itemId": "wolfram-steel-ingot", "perMinute": 10 },
+        { "itemId": "sulfuric-acid", "perMinute": 10 }
+      ],
+      "outputs": [{ "itemId": "goethite-lattice", "perMinute": 10 }]
+    },
+    {
+      "id": "print-elementary-building-material",
+      "name": "Print Elementary Building Material",
+      "buildingIds": ["basic-item-printer", "fabricator"],
+      "inputs": [{ "itemId": "titanium-ore", "perMinute": 30 }, { "itemId": "calcium-ore", "perMinute": 30 }],
+      "outputs": [{ "itemId": "elementary-building-material", "perMinute": 120 }]
+    },
+    {
+      "id": "assemble-quartz-building-material",
+      "name": "Assemble Quartz Building Material",
+      "buildingIds": ["assembler"],
+      "inputs": [
+        { "itemId": "quartz-ore", "perMinute": 60 },
+        { "itemId": "intermediate-building-material", "perMinute": 3000 }
+      ],
+      "outputs": [{ "itemId": "quartz-building-material", "perMinute": 1200 }]
+    },
+    {
+      "id": "compound-biofilament",
+      "name": "Spin Biofilament",
+      "buildingIds": ["compounder"],
+      "inputs": [
+        { "itemId": "organic-compound", "perMinute": 30 },
+        { "itemId": "nanofibre", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "biofilament", "perMinute": 20 }]
+    },
+    {
+      "id": "compound-uberfilament",
+      "name": "Spin Uberfilament",
+      "buildingIds": ["compounder", "facturer"],
+      "inputs": [
+        { "itemId": "biofilament", "perMinute": 20 },
+        { "itemId": "ubertitanium", "perMinute": 10 }
+      ],
+      "outputs": [{ "itemId": "uberfilament", "perMinute": 10 }]
+    },
+    {
+      "id": "compound-pseudorubber-insulator",
+      "name": "Mold Pseudorubber Insulator",
+      "buildingIds": ["compounder"],
+      "inputs": [
+        { "itemId": "plastic", "perMinute": 30 },
+        { "itemId": "synthetic-resin", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "pseudorubber-insulator", "perMinute": 20 }]
+    },
+    {
+      "id": "press-reinforced-frame",
+      "name": "Press Reinforced Frame",
+      "buildingIds": ["mega-press", "assembler"],
+      "inputs": [
+        { "itemId": "titanoferrite-ingot", "perMinute": 20 },
+        { "itemId": "titanium-beam", "perMinute": 40 },
+        { "itemId": "titanium-housing", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "reinforced-frame", "perMinute": 10 }]
+    },
+    {
+      "id": "press-heat-shield",
+      "name": "Press Heat Shield",
+      "buildingIds": ["mega-press", "assembler"],
+      "inputs": [
+        { "itemId": "titanoferrite-ingot", "perMinute": 15 },
+        { "itemId": "heat-resistant-sheet", "perMinute": 30 },
+        { "itemId": "aerogel", "perMinute": 15 }
+      ],
+      "outputs": [{ "itemId": "heat-shield", "perMinute": 10 }]
+    },
+    {
+      "id": "fab-scaffolding",
+      "name": "Fabricate Scaffolding",
+      "buildingIds": ["fabricator"],
+      "inputs": [
+        { "itemId": "titanium-rod", "perMinute": 30 },
+        { "itemId": "titanium-beam", "perMinute": 30 }
+      ],
+      "outputs": [{ "itemId": "scaffolding", "perMinute": 30 }]
+    },
+    {
+      "id": "assemble-superconductor",
+      "name": "Assemble Superconductor",
+      "buildingIds": ["assembler", "facturer"],
+      "inputs": [
+        { "itemId": "electromagnetic-coil", "perMinute": 20 },
+        { "itemId": "liquid-helium", "perMinute": 20 },
+        { "itemId": "synthetic-silicon", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "superconductor", "perMinute": 10 }]
+    },
+    {
+      "id": "facturer-arc-reactor",
+      "name": "Assemble Arc Reactor",
+      "buildingIds": ["facturer"],
+      "inputs": [
+        { "itemId": "resonator", "perMinute": 5 },
+        { "itemId": "superconductor", "perMinute": 10 },
+        { "itemId": "ignitium", "perMinute": 10 }
+      ],
+      "outputs": [{ "itemId": "arc-reactor", "perMinute": 2 }]
+    },
+    {
+      "id": "facturer-antimatter-generator",
+      "name": "Assemble Antimatter Generator",
+      "buildingIds": ["facturer"],
+      "inputs": [
+        { "itemId": "arc-reactor", "perMinute": 2 },
+        { "itemId": "condenser", "perMinute": 4 },
+        { "itemId": "ion-injector", "perMinute": 2 }
+      ],
+      "outputs": [{ "itemId": "antimatter-generator", "perMinute": 1 }]
+    },
+    {
+      "id": "food-aqua-bar",
+      "name": "Prepare Aqua Bar",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "hydrobulb", "perMinute": 20 }],
+      "outputs": [{ "itemId": "aqua-bar", "perMinute": 20 }]
+    },
+    {
+      "id": "food-aqua-fluid",
+      "name": "Distill Aqua Fluid",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "hydrobulb", "perMinute": 30 }, { "itemId": "hydrolite", "perMinute": 10 }],
+      "outputs": [{ "itemId": "aqua-fluid", "perMinute": 20 }]
+    },
+    {
+      "id": "food-aqua-gel",
+      "name": "Synthesize Aqua Gel",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "aqua-fluid", "perMinute": 20 }, { "itemId": "organic-compound", "perMinute": 10 }],
+      "outputs": [{ "itemId": "aqua-gel", "perMinute": 15 }]
+    },
+    {
+      "id": "food-aqua-chew",
+      "name": "Prepare Aqua Chew",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "aqua-bar", "perMinute": 15 }, { "itemId": "polifruit", "perMinute": 15 }],
+      "outputs": [{ "itemId": "aqua-chew", "perMinute": 15 }]
+    },
+    {
+      "id": "food-aqua-block-capsules",
+      "name": "Encapsulate Aqua Block",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "aqua-gel", "perMinute": 15 }, { "itemId": "clear-capsules", "perMinute": 15 }],
+      "outputs": [{ "itemId": "aqua-block-capsules", "perMinute": 15 }]
+    },
+    {
+      "id": "food-aqua-stim-shards",
+      "name": "Crystallize Aqua Stim Shards",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "aqua-gel", "perMinute": 20 }, { "itemId": "hydrolite", "perMinute": 20 }],
+      "outputs": [{ "itemId": "aqua-stim-shards", "perMinute": 10 }]
+    },
+    {
+      "id": "food-calorie-bar",
+      "name": "Prepare Calorie Bar",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "polifruit", "perMinute": 20 }],
+      "outputs": [{ "itemId": "calorie-bar", "perMinute": 20 }]
+    },
+    {
+      "id": "food-calorie-fluid",
+      "name": "Blend Calorie Fluid",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "polifruit", "perMinute": 20 }, { "itemId": "hydrobulb", "perMinute": 10 }],
+      "outputs": [{ "itemId": "calorie-fluid", "perMinute": 20 }]
+    },
+    {
+      "id": "food-calorie-gel",
+      "name": "Synthesize Calorie Gel",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "calorie-fluid", "perMinute": 20 }, { "itemId": "organic-compound", "perMinute": 10 }],
+      "outputs": [{ "itemId": "calorie-gel", "perMinute": 15 }]
+    },
+    {
+      "id": "food-calorie-chew",
+      "name": "Prepare Calorie Chew",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "calorie-bar", "perMinute": 15 }, { "itemId": "figler", "perMinute": 15 }],
+      "outputs": [{ "itemId": "calorie-chew", "perMinute": 15 }]
+    },
+    {
+      "id": "food-calorie-block-capsules",
+      "name": "Encapsulate Calorie Block",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "calorie-gel", "perMinute": 15 }, { "itemId": "clear-capsules", "perMinute": 15 }],
+      "outputs": [{ "itemId": "calorie-block-capsules", "perMinute": 15 }]
+    },
+    {
+      "id": "food-calorie-stim-shards",
+      "name": "Crystallize Calorie Stim Shards",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "calorie-gel", "perMinute": 20 }, { "itemId": "figler", "perMinute": 20 }],
+      "outputs": [{ "itemId": "calorie-stim-shards", "perMinute": 10 }]
+    },
+    {
+      "id": "food-nutri-bar",
+      "name": "Prepare Nutri Bar",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "coralion-meat", "perMinute": 20 }],
+      "outputs": [{ "itemId": "nutri-bar", "perMinute": 20 }]
+    },
+    {
+      "id": "food-nutri-fluid",
+      "name": "Extract Nutri Fluid",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "coralion-egg", "perMinute": 20 }, { "itemId": "hydrobulb", "perMinute": 10 }],
+      "outputs": [{ "itemId": "nutri-fluid", "perMinute": 20 }]
+    },
+    {
+      "id": "food-nutri-gel",
+      "name": "Synthesize Nutri Gel",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "nutri-fluid", "perMinute": 20 }, { "itemId": "organic-compound", "perMinute": 10 }],
+      "outputs": [{ "itemId": "nutri-gel", "perMinute": 15 }]
+    },
+    {
+      "id": "food-nutri-chew",
+      "name": "Prepare Nutri Chew",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "nutri-bar", "perMinute": 15 }, { "itemId": "oxallop", "perMinute": 15 }],
+      "outputs": [{ "itemId": "nutri-chew", "perMinute": 15 }]
+    },
+    {
+      "id": "food-nutri-block-capsules",
+      "name": "Encapsulate Nutri Block",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "nutri-gel", "perMinute": 15 }, { "itemId": "clear-capsules", "perMinute": 15 }],
+      "outputs": [{ "itemId": "nutri-block-capsules", "perMinute": 15 }]
+    },
+    {
+      "id": "food-nutri-stim-shards",
+      "name": "Crystallize Nutri Stim Shards",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "nutri-gel", "perMinute": 20 }, { "itemId": "coralion-egg", "perMinute": 15 }],
+      "outputs": [{ "itemId": "nutri-stim-shards", "perMinute": 10 }]
+    },
+    {
+      "id": "food-polisnack",
+      "name": "Prepare Polisnack",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "polifruit", "perMinute": 20 }, { "itemId": "figler", "perMinute": 10 }],
+      "outputs": [{ "itemId": "polisnack", "perMinute": 20 }]
+    },
+    {
+      "id": "food-clear-capsules",
+      "name": "Mold Clear Capsules",
+      "buildingIds": ["food-station", "compounder"],
+      "inputs": [{ "itemId": "plastic", "perMinute": 15 }, { "itemId": "hydrobulb", "perMinute": 15 }],
+      "outputs": [{ "itemId": "clear-capsules", "perMinute": 30 }]
+    },
+    {
+      "id": "food-energy-boost-capsules",
+      "name": "Prepare Energy Boost Capsules",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "clear-capsules", "perMinute": 15 }, { "itemId": "glowcap", "perMinute": 20 }],
+      "outputs": [{ "itemId": "energy-boost-capsules", "perMinute": 15 }]
+    },
+    {
+      "id": "food-energy-boost-chew",
+      "name": "Prepare Energy Boost Chew",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "polisnack", "perMinute": 15 }, { "itemId": "glowcap", "perMinute": 15 }],
+      "outputs": [{ "itemId": "energy-boost-chew", "perMinute": 15 }]
+    },
+    {
+      "id": "food-energy-stim-shards",
+      "name": "Crystallize Energy Stim Shards",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "glowcap", "perMinute": 30 }, { "itemId": "hydrolite", "perMinute": 15 }],
+      "outputs": [{ "itemId": "energy-stim-shards", "perMinute": 10 }]
+    },
+    {
+      "id": "food-health-shards",
+      "name": "Crystallize Health Shards",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "star-tears", "perMinute": 30 }, { "itemId": "hydrolite", "perMinute": 15 }],
+      "outputs": [{ "itemId": "health-shards", "perMinute": 15 }]
+    },
+    {
+      "id": "food-star-bites",
+      "name": "Prepare Star Bites",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "star-tears", "perMinute": 30 }],
+      "outputs": [{ "itemId": "star-bites", "perMinute": 10 }]
+    },
+    {
+      "id": "food-regen-capsules",
+      "name": "Prepare Regen Capsules",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "star-tears", "perMinute": 30 }, { "itemId": "oxallop", "perMinute": 20 }],
+      "outputs": [{ "itemId": "regen-capsules", "perMinute": 10 }]
+    },
+    {
+      "id": "food-sulbon",
+      "name": "Prepare Sulbon",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "sulheart", "perMinute": 30 }],
+      "outputs": [{ "itemId": "sulbon", "perMinute": 10 }]
+    },
+    {
+      "id": "food-antidote-fluid",
+      "name": "Brew Antidote Fluid",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "prism-herb", "perMinute": 20 }, { "itemId": "aqua-fluid", "perMinute": 10 }],
+      "outputs": [{ "itemId": "antidote-fluid", "perMinute": 15 }]
+    },
+    {
+      "id": "food-antidote-gel",
+      "name": "Synthesize Antidote Gel",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "antidote-fluid", "perMinute": 15 }, { "itemId": "organic-compound", "perMinute": 10 }],
+      "outputs": [{ "itemId": "antidote-gel", "perMinute": 10 }]
+    },
+    {
+      "id": "food-antidote-shards",
+      "name": "Crystallize Antidote Shards",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "antidote-gel", "perMinute": 10 }, { "itemId": "prism-herb", "perMinute": 20 }],
+      "outputs": [{ "itemId": "antidote-shards", "perMinute": 10 }]
+    },
+    {
+      "id": "food-corrosion-res-plasm",
+      "name": "Brew Corrosion Res Plasm",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "grubbler", "perMinute": 20 }, { "itemId": "chemicals", "perMinute": 10 }],
+      "outputs": [{ "itemId": "corrosion-res-plasm", "perMinute": 10 }]
+    },
+    {
+      "id": "food-drain-res-plasm",
+      "name": "Brew Drain Res Plasm",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "glowcap", "perMinute": 20 }, { "itemId": "oxallop", "perMinute": 20 }],
+      "outputs": [{ "itemId": "drain-res-plasm", "perMinute": 10 }]
+    },
+    {
+      "id": "food-infection-res-plasm",
+      "name": "Brew Infection Res Plasm",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "prism-herb", "perMinute": 20 }, { "itemId": "grubbler", "perMinute": 20 }],
+      "outputs": [{ "itemId": "infection-res-plasm", "perMinute": 10 }]
+    },
+    {
+      "id": "food-termo-res-plasm",
+      "name": "Brew Termo Res Plasm",
+      "buildingIds": ["food-station"],
+      "inputs": [{ "itemId": "glowcap", "perMinute": 20 }, { "itemId": "sulheart", "perMinute": 20 }],
+      "outputs": [{ "itemId": "termo-res-plasm", "perMinute": 10 }]
+    },
+    {
+      "id": "food-anti-radiation-covers",
+      "name": "Craft Anti-Radiation Covers",
+      "buildingIds": ["food-station", "fabricator"],
+      "inputs": [{ "itemId": "heat-resistant-sheet", "perMinute": 10 }, { "itemId": "pseudorubber-insulator", "perMinute": 10 }],
+      "outputs": [{ "itemId": "anti-radiation-covers", "perMinute": 10 }]
+    },
+    {
+      "id": "press-launcher-ammo",
+      "name": "Press Launcher Ammo",
+      "buildingIds": ["mega-press"],
+      "inputs": [
+        { "itemId": "intermediate-building-material", "perMinute": 60 },
+        { "itemId": "basic-fuel", "perMinute": 10 },
+        { "itemId": "sulfur", "perMinute": 30 }
+      ],
+      "outputs": [{ "itemId": "launcher-ammo", "perMinute": 30 }]
+    },
+    {
+      "id": "fab-frag-grenade",
+      "name": "Assemble Frag Grenade",
+      "buildingIds": ["fabricator", "mega-press"],
+      "inputs": [
+        { "itemId": "titanium-housing", "perMinute": 10 },
+        { "itemId": "sulfur", "perMinute": 30 },
+        { "itemId": "wolfram-powder", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "frag-grenade", "perMinute": 10 }]
+    },
+    {
+      "id": "fab-incendiary-grenade",
+      "name": "Assemble Incendiary Grenade",
+      "buildingIds": ["fabricator", "mega-press"],
+      "inputs": [
+        { "itemId": "titanium-housing", "perMinute": 10 },
+        { "itemId": "basic-fuel", "perMinute": 10 },
+        { "itemId": "ignitium", "perMinute": 5 }
+      ],
+      "outputs": [{ "itemId": "incendiary-grenade", "perMinute": 10 }]
+    },
+    {
+      "id": "equip-mar-9-phantom",
+      "name": "Fabricate MAR-9 \"Phantom\"",
+      "buildingIds": ["equipment-upgrade-station", "assembler"],
+      "inputs": [
+        { "itemId": "titanium-housing", "perMinute": 10 },
+        { "itemId": "electronics", "perMinute": 10 },
+        { "itemId": "stabilizer", "perMinute": 10 }
+      ],
+      "outputs": [{ "itemId": "mar-9-phantom", "perMinute": 2 }]
+    },
+    {
+      "id": "equip-m175-grim",
+      "name": "Fabricate M175 \"GRIM\"",
+      "buildingIds": ["equipment-upgrade-station", "assembler"],
+      "inputs": [
+        { "itemId": "reinforced-frame", "perMinute": 5 },
+        { "itemId": "electronics", "perMinute": 10 },
+        { "itemId": "wolfram-plate", "perMinute": 20 }
+      ],
+      "outputs": [{ "itemId": "m175-grim", "perMinute": 2 }]
+    },
+    {
+      "id": "equip-slams-12",
+      "name": "Fabricate SLAMS-12",
+      "buildingIds": ["equipment-upgrade-station", "assembler"],
+      "inputs": [
+        { "itemId": "titanium-housing", "perMinute": 10 },
+        { "itemId": "tube", "perMinute": 20 },
+        { "itemId": "valves", "perMinute": 10 }
+      ],
+      "outputs": [{ "itemId": "slams-12", "perMinute": 2 }]
+    },
+    {
+      "id": "equip-grenade-launcher",
+      "name": "Fabricate Grenade Launcher",
+      "buildingIds": ["equipment-upgrade-station", "facturer"],
+      "inputs": [
+        { "itemId": "reinforced-frame", "perMinute": 5 },
+        { "itemId": "nozzle", "perMinute": 10 },
+        { "itemId": "pressure-tank", "perMinute": 5 }
+      ],
+      "outputs": [{ "itemId": "grenade-launcher", "perMinute": 1 }]
+    },
+    {
+      "id": "equip-lem-module",
+      "name": "Assemble LEM Module",
+      "buildingIds": ["equipment-upgrade-station", "assembler"],
+      "inputs": [
+        { "itemId": "electronics", "perMinute": 10 },
+        { "itemId": "superconductor", "perMinute": 5 },
+        { "itemId": "biofilament", "perMinute": 10 }
+      ],
+      "outputs": [{ "itemId": "lem-module", "perMinute": 2 }]
+    }
+  ]
+}

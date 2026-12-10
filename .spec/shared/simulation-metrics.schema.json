@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://star-rupture-base-designer.local/schemas/simulation-metrics.schema.json",
+  "title": "StarRupture Base Simulation Metrics",
+  "type": "object",
+  "required": [
+    "cores",
+    "unshieldedBuildingIds",
+    "power",
+    "production",
+    "rails"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "cores": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CoreThermalMetrics" }
+    },
+    "unshieldedBuildingIds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "power": {
+      "type": "object",
+      "required": ["generatedMW", "consumedMW", "netMW"],
+      "additionalProperties": false,
+      "properties": {
+        "generatedMW": { "type": "number", "minimum": 0 },
+        "consumedMW": { "type": "number", "minimum": 0 },
+        "netMW": { "type": "number" }
+      }
+    },
+    "production": {
+      "type": "object",
+      "required": ["items", "buildingRates"],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ItemProductionBalance" }
+        },
+        "buildingRates": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/BuildingProductionRate" }
+        }
+      }
+    },
+    "rails": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/RailThroughputMetrics" }
+    }
+  },
+  "$defs": {
+    "CoreThermalMetrics": {
+      "type": "object",
+      "required": [
+        "coreId",
+        "label",
+        "level",
+        "baseCoolingCapacity",
+        "amplifierCoolingBonus",
+        "effectiveMaxHeat",
+        "currentHeatLoad",
+        "utilizationPercent",
+        "status",
+        "coveredBuildingIds",
+        "overlappingBuildingIds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "coreId": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "level": { "type": "integer", "minimum": 1 },
+        "baseCoolingCapacity": { "type": "number", "exclusiveMinimum": 0 },
+        "amplifierCoolingBonus": { "type": "number", "minimum": 0 },
+        "effectiveMaxHeat": { "type": "number", "exclusiveMinimum": 0 },
+        "currentHeatLoad": { "type": "number", "minimum": 0 },
+        "utilizationPercent": { "type": "number", "minimum": 0 },
+        "status": {
+          "type": "string",
+          "enum": ["ok", "warning", "critical", "overheated"]
+        },
+        "coveredBuildingIds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "overlappingBuildingIds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "ItemProductionBalance": {
+      "type": "object",
+      "required": ["itemId", "producedPerMin", "consumedPerMin", "netPerMin"],
+      "additionalProperties": false,
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1 },
+        "producedPerMin": { "type": "number", "minimum": 0 },
+        "consumedPerMin": { "type": "number", "minimum": 0 },
+        "netPerMin": { "type": "number" }
+      }
+    },
+    "BuildingProductionRate": {
+      "type": "object",
+      "required": ["placedBuildingId", "recipeId", "outputsPerMin", "inputsPerMin"],
+      "additionalProperties": false,
+      "properties": {
+        "placedBuildingId": { "type": "string", "minLength": 1 },
+        "recipeId": { "type": "string", "minLength": 1 },
+        "inputsPerMin": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["itemId", "perMinute"],
+            "additionalProperties": false,
+            "properties": {
+              "itemId": { "type": "string", "minLength": 1 },
+              "perMinute": { "type": "number", "minimum": 0 }
+            }
+          }
+        },
+        "outputsPerMin": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["itemId", "perMinute"],
+            "additionalProperties": false,
+            "properties": {
+              "itemId": { "type": "string", "minLength": 1 },
+              "perMinute": { "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "RailThroughputMetrics": {
+      "type": "object",
+      "required": [
+        "placedRailId",
+        "railId",
+        "requiredItemsPerMin",
+        "maxCapacityPerMin",
+        "utilizationPercent",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "placedRailId": { "type": "string", "minLength": 1 },
+        "railId": { "type": "string", "minLength": 1 },
+        "requiredItemsPerMin": { "type": "number", "minimum": 0 },
+        "maxCapacityPerMin": { "type": "number", "exclusiveMinimum": 0 },
+        "utilizationPercent": { "type": "number", "minimum": 0 },
+        "status": {
+          "type": "string",
+          "enum": ["ok", "near-limit", "bottleneck"]
+        },
+        "lengthTiles": { "type": "number", "minimum": 0 },
+        "maxLengthTiles": { "type": "number", "exclusiveMinimum": 0 },
+        "exceedsMaxLength": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "cores": [
+    {
+      "coreId": "core-1",
+      "label": "Bad Core",
+      "level": 1,
+      "baseCoolingCapacity": 0,
+      "amplifierCoolingBonus": -10,
+      "effectiveMaxHeat": 0,
+      "currentHeatLoad": 50,
+      "utilizationPercent": 999,
+      "status": "exploded",
+      "coveredBuildingIds": [],
+      "overlappingBuildingIds": []
+    }
+  ],
+  "unshieldedBuildingIds": [],
+  "power": { "generatedMW": -5, "consumedMW": 0, "netMW": -5 },
+  "production": { "items": [], "buildingRates": [] },
+  "rails": []
+}

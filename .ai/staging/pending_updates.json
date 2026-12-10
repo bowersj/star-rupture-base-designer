@@ -1,0 +1,271 @@
+[
+  {
+    "action": "issue_create",
+    "correlation_id": "local-20261206102700-item-dependency-graph",
+    "title": "Feature: Interactive Item Dependency Graph with Search, Filter, and Raw Resource Breakdown",
+    "labels": ["feature", "spec-pending"],
+    "target_specs": [
+      "features/item-dependency-graph",
+      "architecture/system-architecture"
+    ],
+    "timestamp": "2026-12-06T10:28:10-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206102700-item-dependency-graph",
+    "body": "✅ Spec Plan 1 Approved by User. Beginning .spec/ updates: created .spec/features/item-dependency-graph.md, updated .spec/architecture/system-architecture.md, and registered features/item-dependency-graph in .spec/graph.json.",
+    "timestamp": "2026-12-06T10:28:10-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261206102700-item-dependency-graph",
+    "labels": ["feature", "spec-approved"],
+    "note": "Phase 2 Tier 1 (Test-SpecGraph.ps1: IsValid=True, SpecCount=11, 0 errors) and Tier 2 semantic review passed.",
+    "timestamp": "2026-12-06T10:29:15-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206102700-item-dependency-graph",
+    "body": "✅ Implementation Plan Approved by User. Beginning execution of: src/engine/dependencyEngine.ts, src/components/DependencyGraphView.tsx, Toolbar/App integration, tests/dependencyEngine.test.ts, and Docs/architecture.md sync.",
+    "timestamp": "2026-12-06T10:30:35-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261206102700-item-dependency-graph",
+    "labels": ["feature", "implementation needed"],
+    "timestamp": "2026-12-06T10:30:35-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206102700-item-dependency-graph",
+    "body": "✅ Closing Walkthrough — Item Dependency Graph implemented and verified.\n\n- Specs: .spec/features/item-dependency-graph.md, .spec/architecture/system-architecture.md, .spec/graph.json\n- Source: src/engine/dependencyEngine.ts, src/components/DependencyGraphView.tsx, src/components/Toolbar.tsx, src/App.tsx, src/styles.css\n- Tests: tests/dependencyEngine.test.ts (7 new tests; 22/22 Vitest tests passing, tsc --noEmit & vite build passing)\n- Alignment Verdict: Aligned (all REQ-1..7 and AC-1..5 verified)\n- Docs: Docs/architecture.md updated",
+    "timestamp": "2026-12-06T10:34:30-07:00"
+  },
+  {
+    "action": "issue_create",
+    "correlation_id": "local-20261206104100-workstation-items-full-graph-icons",
+    "title": "Feature: Workstation Crafted-Item Selection, Full Item Relationship Web & Bundled Game Icons",
+    "labels": ["feature", "spec-pending"],
+    "target_specs": [
+      "features/item-dependency-graph",
+      "features/building-and-rail-designer",
+      "architecture/system-architecture"
+    ],
+    "timestamp": "2026-12-06T11:16:00-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206104100-workstation-items-full-graph-icons",
+    "body": "✅ Spec Plan 1 Approved by User. Beginning .spec/ updates for features/item-dependency-graph, features/building-and-rail-designer, and architecture/system-architecture.",
+    "timestamp": "2026-12-06T11:16:00-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261206104100-workstation-items-full-graph-icons",
+    "labels": ["feature", "spec-approved"],
+    "note": "Phase 2 Tier 1 (Test-SpecGraph.ps1: IsValid=True, SpecCount=11, 0 errors, 0 warnings) and Tier 2 semantic review passed.",
+    "timestamp": "2026-12-06T11:16:50-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206104100-workstation-items-full-graph-icons",
+    "body": "✅ Implementation Plan Approved by User. Beginning execution of GameIcons.tsx, full item relationship web in dependencyEngine.ts & DependencyGraphView.tsx, workstation crafted-item selection across InspectorPanel/GridCanvas/BuildPalette/ProductionPanel, Vitest tests, and Docs/ sync.",
+    "timestamp": "2026-12-06T11:17:34-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261206104100-workstation-items-full-graph-icons",
+    "labels": ["feature", "implementation needed"],
+    "timestamp": "2026-12-06T11:17:34-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206104100-workstation-items-full-graph-icons",
+    "body": "✅ Closing Walkthrough — Workstation Crafted-Item Selection, Full Item Relationship Web, and Bundled Offline Game Icons implemented and verified.\n\n- Specs: .spec/features/item-dependency-graph.md, .spec/features/building-and-rail-designer.md, .spec/architecture/system-architecture.md\n- Source: src/components/GameIcons.tsx, src/engine/dependencyEngine.ts, src/components/DependencyGraphView.tsx, src/components/InspectorPanel.tsx, src/components/GridCanvas.tsx, src/components/BuildPalette.tsx, src/components/ProductionPanel.tsx, src/App.tsx, src/styles.css\n- Tests: tests/dependencyEngine.test.ts (11 tests; 26/26 Vitest tests passing, tsc --noEmit & vite build passing)\n- Alignment Verdict: Aligned (REQ-7..10, AC-4..7 verified)\n- Docs: Docs/architecture.md updated",
+    "timestamp": "2026-12-06T11:23:10-07:00"
+  },
+  {
+    "action": "issue_create",
+    "correlation_id": "local-20261206114700-icons-everywhere-and-graph-hover-popup",
+    "title": "Feature: Complete Icon Coverage (Base Layout, Popups, Panels) & Graph Item Details Hover Popup",
+    "labels": ["feature", "spec-pending"],
+    "target_specs": [
+      "features/item-dependency-graph",
+      "features/building-and-rail-designer"
+    ],
+    "timestamp": "2026-12-06T11:47:44-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206114700-icons-everywhere-and-graph-hover-popup",
+    "body": "✅ Spec Plan 1 Approved by User. Beginning .spec/ updates for features/item-dependency-graph and features/building-and-rail-designer.",
+    "timestamp": "2026-12-06T11:47:44-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261206114700-icons-everywhere-and-graph-hover-popup",
+    "labels": ["feature", "spec-approved"],
+    "note": "Phase 2 Tier 1 (Test-SpecGraph.ps1: IsValid=True, SpecCount=11, 0 errors, 0 warnings) and Tier 2 semantic review passed.",
+    "timestamp": "2026-12-06T11:48:25-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206114700-icons-everywhere-and-graph-hover-popup",
+    "body": "✅ Implementation Plan Approved by User. Beginning execution of getItemProductionDetails, Graph Item Details Hover Popup, and complete icon coverage across GridCanvas, InspectorPanel, and ThermalHud.",
+    "timestamp": "2026-12-06T11:49:05-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261206114700-icons-everywhere-and-graph-hover-popup",
+    "labels": ["feature", "implementation needed"],
+    "timestamp": "2026-12-06T11:49:05-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206114700-icons-everywhere-and-graph-hover-popup",
+    "body": "✅ Closing Walkthrough — Graph Item Details Hover Popup & Complete Icon Coverage implemented and verified.\n\n- Specs: .spec/features/item-dependency-graph.md, .spec/features/building-and-rail-designer.md\n- Source: src/engine/dependencyEngine.ts, src/components/DependencyGraphView.tsx, src/components/GridCanvas.tsx, src/components/InspectorPanel.tsx, src/components/ThermalHud.tsx, src/styles.css\n- Tests: tests/dependencyEngine.test.ts (12 tests; 27/27 Vitest tests passing, tsc --noEmit & vite build passing)\n- Alignment Verdict: Aligned (REQ-8, REQ-11, AC-8 verified)\n- Docs: Docs/architecture.md updated",
+    "timestamp": "2026-12-06T11:51:10-07:00"
+  },
+  {
+    "action": "issue_create",
+    "correlation_id": "local-20261206115400-full-craftable-items-catalog",
+    "title": "Feature: Expand Bundled Catalog with All 72 StarRupture Early Access Craftable Items, Recipes & Icons",
+    "labels": ["feature", "spec-pending"],
+    "target_specs": ["features/item-dependency-graph"],
+    "timestamp": "2026-12-06T17:40:57-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206115400-full-craftable-items-catalog",
+    "body": "✅ Spec Plan 1 Approved by User. Updated AC-3 in .spec/features/item-dependency-graph.md.",
+    "timestamp": "2026-12-06T17:40:57-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261206115400-full-craftable-items-catalog",
+    "labels": ["feature", "spec-approved"],
+    "note": "Phase 2 Tier 1 (Test-SpecGraph.ps1: IsValid=True, SpecCount=11, 0 errors, 0 warnings) and Tier 2 semantic review passed.",
+    "timestamp": "2026-12-06T17:41:45-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206115400-full-craftable-items-catalog",
+    "body": "✅ Implementation Plan Approved by User. Expanding src/data/catalog.json to 74 StarRupture Early Access items and 79 recipes, adding bespoke offline SVG icons in src/components/GameIcons.tsx, updating Vitest tests, and syncing Docs/architecture.md.",
+    "timestamp": "2026-12-06T17:42:31-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261206115400-full-craftable-items-catalog",
+    "labels": ["feature", "implementation needed"],
+    "timestamp": "2026-12-06T17:42:31-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206115400-full-craftable-items-catalog",
+    "body": "✅ Closing Walkthrough — Expanded bundled catalog to all 74 StarRupture Early Access items and 80 recipes (including alternate recipes) with 100% offline SVG icon coverage.\n\n- Specs: .spec/features/item-dependency-graph.md (AC-3 updated)\n- Source: src/data/catalog.json (v1.1.0, 74 items, 80 recipes), src/components/GameIcons.tsx (74/74 item icons, 29/29 workstation icons)\n- Tests: tests/dependencyEngine.test.ts (13 tests; 28/28 Vitest tests passing, tsc --noEmit & vite build passing)\n- Alignment Verdict: Aligned (zero cycles, 100% valid references, 100% icon coverage)\n- Docs: Docs/architecture.md updated",
+    "timestamp": "2026-12-06T17:45:20-07:00"
+  },
+  {
+    "action": "issue_create",
+    "correlation_id": "local-20261206184100-all-game-items-catalog",
+    "title": "Feature: Complete StarRupture 146-Item Catalog (Forageables, Alloys, Food Station Consumables, Weaponry & Key Items)",
+    "labels": ["feature", "spec-pending"],
+    "target_specs": [
+      "shared/game-catalog",
+      "features/item-dependency-graph"
+    ],
+    "timestamp": "2026-12-06T18:50:40-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206184100-all-game-items-catalog",
+    "body": "✅ Spec Plan 1 Approved by User. Extended ItemCategory enum with 'consumable' and 'equipment' in .spec/shared/game-catalog.schema.json and .spec/features/item-dependency-graph.md.",
+    "timestamp": "2026-12-06T18:50:40-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261206184100-all-game-items-catalog",
+    "labels": ["feature", "spec-approved"],
+    "note": "Phase 2 Tier 1 (Test-SpecGraph.ps1: IsValid=True, SpecCount=11, 0 errors, 0 warnings) and Tier 2 semantic review passed.",
+    "timestamp": "2026-12-06T18:51:30-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206184100-all-game-items-catalog",
+    "body": "✅ Implementation Plan Approved by User. Expanding catalog to 146 items + Food Station workstation, extending ItemCategory with consumable/equipment, adding 100% offline SVG icons, updating Vitest tests, and syncing Docs/.",
+    "timestamp": "2026-12-06T18:53:41-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261206184100-all-game-items-catalog",
+    "labels": ["feature", "implementation needed"],
+    "timestamp": "2026-12-06T18:53:41-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206184100-all-game-items-catalog",
+    "body": "✅ Closing Walkthrough — Expanded bundled catalog to all 146 StarRupture items, 30 workstations (including Food Station), and 138 recipes across all 7 categories (raw, fluid, refined, component, advanced, consumable, equipment) with 100% offline SVG icon coverage.\n\n- Specs: .spec/shared/game-catalog.schema.json, .spec/features/item-dependency-graph.md\n- Source: src/types/catalog.ts, src/data/catalog.json (v1.2.0), src/components/DependencyGraphView.tsx, src/components/GameIcons.tsx\n- Tests: tests/dependencyEngine.test.ts (13 tests; 28/28 Vitest tests passing, tsc --noEmit & vite build passing)\n- Alignment Verdict: Aligned (zero cycles, 100% valid references, 146/146 item icons & 30/30 building icons)\n- Docs: Docs/architecture.md updated",
+    "timestamp": "2026-12-06T18:56:55-07:00"
+  },
+  {
+    "action": "issue_create",
+    "correlation_id": "local-20261206190700-fix-canvas-wheel-zoom",
+    "title": "Bug: Trackpad pinch / Ctrl+Scroll zooms entire browser window on map and item graph",
+    "labels": ["bug", "implementation needed"],
+    "timestamp": "2026-12-06T19:14:24-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206190700-fix-canvas-wheel-zoom",
+    "body": "✅ Combined-Gate Implementation Plan Approved by User. Replaced passive React onWheel listeners with native { passive: false } wheel listeners in GridCanvas.tsx and DependencyGraphView.tsx and added touch-action: none in styles.css.",
+    "timestamp": "2026-12-06T19:14:24-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261206190700-fix-canvas-wheel-zoom",
+    "body": "✅ Closing Walkthrough — Fixed browser window zooming when scrolling/pinching on GridCanvas and DependencyGraphView.\n\n- Source: src/components/GridCanvas.tsx, src/components/DependencyGraphView.tsx, src/styles.css\n- Verification: tsc --noEmit passed, 28/28 Vitest tests passed, vite build passed, Test-SpecGraph.ps1 IsValid=True\n- Alignment Verdict: Aligned (zero .spec/ changes)",
+    "timestamp": "2026-12-06T19:15:30-07:00"
+  },
+  {
+    "action": "issue_create",
+    "correlation_id": "local-20261209172000-production-flow-planner",
+    "title": "Feature: Dedicated Production Flow Planner (Multi-Target Throughput, Saved Tabs, Capacity/Power/Heat Summary)",
+    "labels": ["feature", "spec-pending"],
+    "target_specs": [
+      "features/production-flow-planner",
+      "architecture/system-architecture"
+    ],
+    "timestamp": "2026-12-09T17:21:00-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261209172000-production-flow-planner",
+    "body": "✅ Spec Plan 1 Approved by User. Beginning .spec/ updates: created .spec/features/production-flow-planner.md, updated .spec/architecture/system-architecture.md, and registered features/production-flow-planner in .spec/graph.json.",
+    "timestamp": "2026-12-09T17:21:00-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261209172000-production-flow-planner",
+    "labels": ["feature", "spec-approved"],
+    "note": "Phase 2 Tier 1 (Test-SpecGraph.ps1: IsValid=True, SpecCount=12, 0 errors, 0 warnings) and Tier 2 semantic review passed.",
+    "timestamp": "2026-12-09T17:22:00-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261209172000-production-flow-planner",
+    "body": "✅ Implementation Plan Approved by User. Beginning execution of src/engine/flowPlannerEngine.ts, src/storage/flowPlannerStorage.ts, src/components/FlowPlannerView.tsx, Toolbar/App integration, tests/flowPlannerEngine.test.ts, and Docs/architecture.md sync.",
+    "timestamp": "2026-12-09T17:23:30-07:00"
+  },
+  {
+    "action": "issue_update",
+    "correlation_id": "local-20261209172000-production-flow-planner",
+    "labels": ["feature", "implementation needed"],
+    "timestamp": "2026-12-09T17:23:30-07:00"
+  },
+  {
+    "action": "issue_comment",
+    "correlation_id": "local-20261209172000-production-flow-planner",
+    "body": "✅ Closing Walkthrough — Dedicated Production Flow Planner implemented and verified.\n\n- Specs: .spec/features/production-flow-planner.md, .spec/architecture/system-architecture.md, .spec/graph.json\n- Source: src/engine/flowPlannerEngine.ts, src/storage/flowPlannerStorage.ts, src/components/FlowPlannerView.tsx, src/components/Toolbar.tsx, src/App.tsx, src/styles.css\n- Tests: tests/flowPlannerEngine.test.ts (6 new tests; 34/34 Vitest tests passing, tsc --noEmit & vite build passing)\n- Spec Graph: Test-SpecGraph.ps1 IsValid=True, SpecCount=12, 0 errors, 0 warnings\n- Alignment Verdict: Aligned (Pass-1 findings on Undo/Redo scoping, rate input drafts, and duplicate import targets resolved; all REQ-1..8 and AC-1..6 verified)\n- Docs: Docs/architecture.md updated",
+    "timestamp": "2026-12-09T17:48:45-07:00"
+  }
+]

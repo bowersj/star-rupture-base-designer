@@ -1,0 +1,42 @@
+# Feature: Item Dependency Graph
+
+> **Logical ID:** `features/item-dependency-graph` | Declarative end-state only.
+
+## Overview
+
+Provides an interactive, searchable, and filterable item crafting dependency graph that resolves any item in the active `GameCatalog` recursively down to its terminal raw/base resources, complete with scaled `/min` rates, aggregated raw resource totals, and downstream usage navigation.
+
+## Dependencies
+
+- `architecture/system-architecture` — [../architecture/system-architecture.md](../architecture/system-architecture.md)
+- `shared/game-catalog` — [../shared/game-catalog.md](../shared/game-catalog.md)
+
+## Functional Requirements
+
+- **REQ-1 (Full Catalog Item Search):** Users MUST be able to search across every item in the active `GameCatalog` (both bundled and custom/patched catalogs) by item name, item ID, or producing recipe/building name using case-insensitive substring matching.
+- **REQ-2 (Category & Craftability Filtering):** Users MUST be able to filter the item catalog by `ItemCategory` (`all`, `raw`, `fluid`, `refined`, `component`, `advanced`, `consumable`, `equipment`) and combine category filters with search queries, displaying live match counts and a one-click filter reset when filters are active.
+- **REQ-3 (Recursive Dependency Resolution to Raw Resources):** Selecting any item MUST compute its complete dependency DAG down to terminal raw/base resources (items with no crafting recipe or only zero-input extraction recipes) via a pure deterministic engine module (`src/engine/dependencyEngine.ts`) with zero React, DOM, or `localStorage` dependencies.
+- **REQ-4 (Rate Scaling & Diamond Aggregation):** Given a target output rate (`items/min`, defaulting to the selected item's primary recipe output rate or `1/min` for uncrafted/raw items), the engine MUST compute scaled required rates (`items/min`) and base building counts (`1x` speed) for every node and edge, and MUST aggregate shared intermediate and raw resource totals across diamond dependency paths.
+- **REQ-5 (Cycle Safety & Alternate Recipes):** The dependency engine MUST guard against cyclic recipes in custom/patched catalogs without infinite recursion, recording cycle edges with `isCycle: true`. When multiple non-extraction recipes produce the same item, the engine MUST deterministically select the first matching recipe by default and support per-item recipe overrides.
+- **REQ-6 (Interactive Graph Visualization & Navigation):** The UI MUST render the resolved dependency DAG as an interactive layered diagram (flowing left-to-right from raw resources to the target item) supporting pan, zoom, fit-to-view, node selection/pivoting, a **Raw Resources Required** summary, and a **Used In (Downstream)** list.
+- **REQ-7 (Non-Destructive Workspace Access):** Opening or closing the Item Dependency Graph view from the main toolbar MUST preserve the user's current base design, active floor, selection, and custom catalog state.
+- **REQ-8 (Full Catalog Relationship Web Mode):** The Item Dependency Graph explorer MUST support toggling between **Single Item** mode (focused rate-scaled dependency tree) and **All Items (Full Web)** mode, computed via a pure deterministic engine function (`buildFullItemRelationshipGraph(catalog)` in `src/engine/dependencyEngine.ts`). In **All Items** mode, every item in the active `GameCatalog` MUST be rendered in topological tiers (raw/base resources on the left -> refined -> components -> advanced on the right) with directed crafting edges connecting every ingredient to every product.
+- **REQ-9 (Relationship Path Highlighting & Workstation Filter):** In **All Items** mode, hovering or selecting any item MUST highlight its full upstream ancestry (down to raw resources) and downstream descendants (all items it crafts into) while dimming unrelated nodes, and allow one-click pivoting to **Single Item** mode. The catalog sidebar MUST also support filtering items by producing workstation (building).
+- **REQ-10 (Recognizable Bundled Game Icons):** Every item and workstation rendered in the Item Dependency Graph (sidebar list, graph node cards, raw resource summary, intermediate steps, and downstream chips) MUST display a distinct, recognizable bundled offline SVG icon corresponding to its catalog ID (with graceful category-based fallback for unknown custom-catalog IDs).
+- **REQ-11 (Item Details Hover Popup with Multi-Recipe Station Rates):** Hovering over any item node in the Item Dependency Graph (in both **Single Item** and **All Items** modes) MUST display a non-blocking floating details popup clamped within the viewport. The popup MUST show the item's icon, name, and category, along with every producing recipe for that item (supporting multiple recipes) computed via `getItemProductionDetails(catalog, itemId)` in `src/engine/dependencyEngine.ts`, listing required inputs (with icons and `/min` rates) and every compatible workstation (with icon and exact `/min` production rate for each building version: `output.perMinute * version.speedMultiplier`).
+
+## Acceptance Criteria (`Given-When-Then`)
+
+- **AC-1 (Deep Multi-Tier Resolution & Diamond Aggregation):** **Given** the bundled `GameCatalog`, **When** `reinforced-housing` is resolved at `10/min`, **Then** the graph traces all intermediate items (`ubertitanium`, `titanium-bar`, `hardening-agent`, `ceramics`, `calcium-block`) down to terminal raw/fluid resources (`titanium-ore`, `crude-oil`, `sulfur`, `calcium-ore`, `helium-3`) with exact aggregated `/min` totals; and **When** `turbines` is resolved at `10/min`, **Then** shared `titanium-ore` demand from both `titanium-plate` (direct) and `valves -> titanium-plate` is summed accurately in `rawResources`.
+- **AC-2 (Raw / Uncraftable Item Handling):** **Given** a raw resource (`titanium-ore`) or an item with no recipe (`ignitium`, `meteor-heart`), **When** selected, **Then** the graph resolves to a single terminal node with `rawResources` containing that item at the target rate (and extraction recipe metadata when an extraction recipe exists).
+- **AC-3 (Search & Category Filter Composition):** **Given** the item browser with query `"titan"` and category filter `component`, **When** filtered, **Then** every returned item has `category: "component"` and matches `"titan"` (including `titanium-plate`, `titanium-rod`, `titanium-sheet`, `titanium-beam`, and `titanium-housing`); clearing filters restores all catalog items.
+- **AC-4 (Cycle Guard on Custom Catalogs):** **Given** a custom catalog containing a recipe cycle (`A -> B -> A`), **When** resolving `A`, **Then** the engine terminates cleanly without throwing or hanging and marks the cyclic edge with `isCycle: true`.
+- **AC-5 (Custom Catalog Reactivity):** **Given** a user imports a custom patched `GameCatalog`, **When** the Item Dependency Graph is opened, **Then** search, filters, and dependency calculations immediately reflect the patched items and recipes.
+- **AC-6 (Full Catalog Relationship Graph):** **Given** the bundled `GameCatalog`, **When** `buildFullItemRelationshipGraph(catalog)` is called, **Then** every item in `catalog.items` is present as a node, every recipe input->output pair is represented as a directed edge flowing from a lower tier to a higher tier (for acyclic graphs), and querying upstream/downstream sets for `titanium-bar` returns ancestor `titanium-ore` and descendants `titanium-plate`, `valves`, `turbines`, `ubertitanium`, and `reinforced-housing`.
+- **AC-7 (Workstation Filter):** **Given** the item browser filtered to workstation `smelter`, **When** filtered, **Then** only items produced by a recipe whose `buildingIds` include `smelter` (`titanium-bar`, `wolfram-bar`, `calcium-block`) are returned.
+- **AC-8 (Multi-Recipe & Multi-Station Production Details):** **Given** a catalog where an item is produced by multiple recipes or multiple workstations with different versions (e.g., `titanium-bar` in `Smelter v.1/v.2` and `Pyro Forge v.1/v.2`, or a custom catalog with two recipes for `titanium-plate`), **When** `getItemProductionDetails(catalog, itemId)` is called, **Then** every producing recipe is returned with each compatible workstation and exact per-version `/min` rates (`30/min` at `1×`, `60/min` at `2×`).
+
+## Explicit Non-Goals
+
+- Auto-generating or stamping full factory layouts onto the 2D base grid from the dependency graph.
+- Modeling in-game tech-tree unlock costs, research points, or quest milestones outside `GameCatalog.recipes`.

@@ -1,0 +1,14 @@
+{"version":1,"specs":{
+"architecture/system-architecture":{"layer":"architecture","path":".spec/architecture/system-architecture.md","depends_on":["shared/base-design-document","shared/game-catalog","shared/simulation-metrics"]},
+"constitution":{"layer":"constitution","path":".spec/constitution.md"},
+"features/building-and-rail-designer":{"layer":"features","path":".spec/features/building-and-rail-designer.md","depends_on":["architecture/system-architecture","shared/base-design-document","shared/game-catalog"]},
+"features/catalog-and-static-hosting":{"layer":"features","path":".spec/features/catalog-and-static-hosting.md","depends_on":["architecture/system-architecture","shared/base-design-document","shared/game-catalog"]},
+"features/item-dependency-graph":{"layer":"features","path":".spec/features/item-dependency-graph.md","depends_on":["architecture/system-architecture","shared/game-catalog"]},
+"features/multi-core-thermal-management":{"layer":"features","path":".spec/features/multi-core-thermal-management.md","depends_on":["architecture/system-architecture","shared/base-design-document","shared/game-catalog","shared/simulation-metrics"]},
+"features/production-and-rail-simulation":{"layer":"features","path":".spec/features/production-and-rail-simulation.md","depends_on":["architecture/system-architecture","shared/base-design-document","shared/game-catalog","shared/simulation-metrics"]},
+"features/production-flow-planner":{"layer":"features","path":".spec/features/production-flow-planner.md","depends_on":["architecture/system-architecture","shared/game-catalog"]},
+"shared/base-design-document":{"layer":"shared","path":".spec/shared/base-design-document.md","kind":"package","schema":".spec/shared/base-design-document.schema.json"},
+"shared/game-catalog":{"layer":"shared","path":".spec/shared/game-catalog.md","kind":"package","schema":".spec/shared/game-catalog.schema.json"},
+"shared/simulation-metrics":{"layer":"shared","path":".spec/shared/simulation-metrics.md","kind":"package","schema":".spec/shared/simulation-metrics.schema.json"},
+"standards/frontend-engineering":{"layer":"standards","path":".spec/standards/frontend-engineering.md","kind":"standard","applies_to":["src/**","tests/**","vite.config.ts"],"depends_on":["architecture/system-architecture"]}
+}}

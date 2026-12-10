@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://standard-repo-deploy.local/schemas/graph.schema.json",
+  "title": "Specification Dependency and Contract Graph",
+  "type": "object",
+  "required": ["version", "specs"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "specs": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(constitution|(standards|features|architecture|shared)/[a-z0-9][a-z0-9-]*)$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/SpecNode"
+      }
+    }
+  },
+  "$defs": {
+    "FlatStringArray": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "SqlColumn": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "nullable": { "type": "boolean" }
+      }
+    },
+    "ParameterSpec": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "has_default": { "type": "boolean" }
+      }
+    },
+    "PropertySpec": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "required": { "type": "boolean" }
+      }
+    },
+    "MethodSpec": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "return_type": { "type": "string", "minLength": 1 }
+      }
+    },
+    "SchemaObject": {
+      "type": "object",
+      "required": ["name", "kind", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["sql_table", "sql_sproc", "sql_view", "csharp_type", "csharp_dto", "csharp_service", "csharp_interface", "ps_cmdlet"]
+        },
+        "source": { "type": "string", "minLength": 1 },
+        "spec_section": { "type": "string", "minLength": 1 },
+        "schema_def": { "type": "string", "minLength": 1 },
+        "columns": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SqlColumn" }
+        },
+        "parameters": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ParameterSpec" }
+        },
+        "properties": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PropertySpec" }
+        },
+        "methods": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/MethodSpec" }
+        }
+      }
+    },
+    "SpecNode": {
+      "type": "object",
+      "required": ["layer", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "layer": {
+          "type": "string",
+          "enum": ["constitution", "standards", "features", "architecture", "shared"]
+        },
+        "path": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["standard", "concept", "index", "package"]
+        },
+        "expand_dependencies": { "type": "boolean" },
+        "schema": { "type": "string", "minLength": 1 },
+        "schema_exempt_reason": { "type": "string", "minLength": 1 },
+        "applies_to": { "$ref": "#/$defs/FlatStringArray" },
+        "code_paths": { "$ref": "#/$defs/FlatStringArray" },
+        "depends_on": { "$ref": "#/$defs/FlatStringArray" },
+        "defines_schema": { "$ref": "#/$defs/FlatStringArray" },
+        "owns_state": { "$ref": "#/$defs/FlatStringArray" },
+        "shared_writes": { "$ref": "#/$defs/FlatStringArray" },
+        "reads_state": { "$ref": "#/$defs/FlatStringArray" },
+        "seed_only_tables": { "$ref": "#/$defs/FlatStringArray" },
+        "schema_objects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SchemaObject" }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "version": 1,
+      "specs": {
+        "constitution": {
+          "layer": "constitution",
+          "path": ".spec/constitution.md"
+        }
+      }
+    }
+  ]
+}

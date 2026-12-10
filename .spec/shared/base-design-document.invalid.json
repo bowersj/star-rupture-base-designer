@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 0,
+  "name": "",
+  "gridSize": { "width": 2, "height": 2 },
+  "baseCores": [
+    { "id": "core-1", "label": "Bad Core", "level": 0, "x": 0, "y": 0, "floor": -1 }
+  ],
+  "buildings": [
+    { "id": "b-1", "buildingId": "smelter", "versionId": "v1", "x": 1, "y": 1, "floor": 0, "rotation": 45 }
+  ],
+  "rails": []
+}

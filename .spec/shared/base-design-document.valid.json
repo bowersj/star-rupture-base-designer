@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "Alpha Outpost",
+  "gridSize": { "width": 64, "height": 64 },
+  "activeFloor": 0,
+  "baseCores": [
+    { "id": "core-1", "label": "Main Core", "level": 2, "x": 20, "y": 20, "floor": 0 },
+    { "id": "core-2", "label": "East Mining Core", "level": 1, "x": 48, "y": 20, "floor": 0 }
+  ],
+  "buildings": [
+    { "id": "b-1", "buildingId": "ore-excavator", "versionId": "v1", "x": 16, "y": 18, "floor": 0, "rotation": 0, "recipeId": "mine-titanium" },
+    { "id": "b-2", "buildingId": "smelter", "versionId": "v2", "x": 22, "y": 18, "floor": 0, "rotation": 90, "recipeId": "smelt-titanium" }
+  ],
+  "rails": [
+    { "id": "r-1", "railId": "rail-v1", "fromBuildingId": "b-1", "toBuildingId": "b-2", "itemId": "titanium-ore", "floor": 0, "waypoints": [{ "x": 19, "y": 18 }] }
+  ]
+}

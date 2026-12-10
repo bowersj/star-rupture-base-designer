@@ -1,0 +1,38 @@
+{
+  "catalogVersion": "1.0.0",
+  "gameVersion": "EarlyAccess-0.1",
+  "baseCoreLevels": [
+    { "level": 1, "label": "Core Level 1", "coolingCapacity": 1000, "radius": 12 },
+    { "level": 2, "label": "Core Level 2", "coolingCapacity": 2500, "radius": 16 }
+  ],
+  "buildings": [
+    {
+      "id": "smelter",
+      "name": "Smelter",
+      "category": "refining",
+      "color": "#f97316",
+      "footprint": { "width": 2, "height": 2 },
+      "versions": [
+        { "versionId": "v1", "label": "Smelter v.1", "heatLoad": 120, "powerMW": 20, "speedMultiplier": 1.0, "inputPorts": 1, "outputPorts": 1 },
+        { "versionId": "v2", "label": "Smelter v.2", "heatLoad": 220, "powerMW": 40, "speedMultiplier": 2.0, "inputPorts": 2, "outputPorts": 2 }
+      ]
+    }
+  ],
+  "rails": [
+    { "id": "rail-v1", "label": "Rail v.1", "version": "v.1", "speedPerMinute": 120, "lanes": 1, "isMultiRail": false, "color": "#38bdf8" },
+    { "id": "multirail-3", "label": "Multirail 3", "version": "v.3-multi", "speedPerMinute": 240, "lanes": 3, "isMultiRail": true, "color": "#a855f7" }
+  ],
+  "items": [
+    { "id": "titanium-ore", "name": "Titanium Ore", "category": "raw" },
+    { "id": "titanium-bar", "name": "Titanium Bar", "category": "refined" }
+  ],
+  "recipes": [
+    {
+      "id": "smelt-titanium",
+      "name": "Smelt Titanium Bar",
+      "buildingIds": ["smelter"],
+      "inputs": [{ "itemId": "titanium-ore", "perMinute": 60 }],
+      "outputs": [{ "itemId": "titanium-bar", "perMinute": 30 }]
+    }
+  ]
+}

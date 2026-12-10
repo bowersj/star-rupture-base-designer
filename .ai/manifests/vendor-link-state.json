@@ -1,0 +1,190 @@
+{
+    "version":  1,
+    "managedBy":  "StandardRepoDeploy",
+    "entries":  [
+                    {
+                        "vendor":  "agents",
+                        "sourcePath":  ".ai/capabilities",
+                        "sourceItemRelativePath":  ".ai/capabilities/gh-pm.md",
+                        "destinationRelativePath":  ".agents/skills/capabilities/gh-pm.md",
+                        "relativeTarget":  "../../../.ai/capabilities/gh-pm.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "agents",
+                        "sourcePath":  ".ai/capabilities",
+                        "sourceItemRelativePath":  ".ai/capabilities/issue-coder.md",
+                        "destinationRelativePath":  ".agents/skills/capabilities/issue-coder.md",
+                        "relativeTarget":  "../../../.ai/capabilities/issue-coder.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "agents",
+                        "sourcePath":  ".ai/capabilities",
+                        "sourceItemRelativePath":  ".ai/capabilities/issue-researcher.md",
+                        "destinationRelativePath":  ".agents/skills/capabilities/issue-researcher.md",
+                        "relativeTarget":  "../../../.ai/capabilities/issue-researcher.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "agents",
+                        "sourcePath":  ".ai/capabilities",
+                        "sourceItemRelativePath":  ".ai/capabilities/issue-triage.md",
+                        "destinationRelativePath":  ".agents/skills/capabilities/issue-triage.md",
+                        "relativeTarget":  "../../../.ai/capabilities/issue-triage.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "agents",
+                        "sourcePath":  ".ai/capabilities",
+                        "sourceItemRelativePath":  ".ai/capabilities/repo-sync.md",
+                        "destinationRelativePath":  ".agents/skills/capabilities/repo-sync.md",
+                        "relativeTarget":  "../../../.ai/capabilities/repo-sync.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "agents",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/spec-alignment-review.md",
+                        "destinationRelativePath":  ".agents/workflows/spec-alignment-review.md",
+                        "relativeTarget":  "../../.ai/workflows/spec-alignment-review.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "agents",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/spec-driven-workflow.md",
+                        "destinationRelativePath":  ".agents/workflows/spec-driven-workflow.md",
+                        "relativeTarget":  "../../.ai/workflows/spec-driven-workflow.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "agents",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/spec-review.md",
+                        "destinationRelativePath":  ".agents/workflows/spec-review.md",
+                        "relativeTarget":  "../../.ai/workflows/spec-review.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "agents",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/update-docs.md",
+                        "destinationRelativePath":  ".agents/workflows/update-docs.md",
+                        "relativeTarget":  "../../.ai/workflows/update-docs.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "claude",
+                        "sourcePath":  ".ai/capabilities",
+                        "sourceItemRelativePath":  ".ai/capabilities/gh-pm.md",
+                        "destinationRelativePath":  ".claude/skills/capabilities/gh-pm.md",
+                        "relativeTarget":  "../../../.ai/capabilities/gh-pm.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "claude",
+                        "sourcePath":  ".ai/capabilities",
+                        "sourceItemRelativePath":  ".ai/capabilities/issue-coder.md",
+                        "destinationRelativePath":  ".claude/skills/capabilities/issue-coder.md",
+                        "relativeTarget":  "../../../.ai/capabilities/issue-coder.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "claude",
+                        "sourcePath":  ".ai/capabilities",
+                        "sourceItemRelativePath":  ".ai/capabilities/issue-researcher.md",
+                        "destinationRelativePath":  ".claude/skills/capabilities/issue-researcher.md",
+                        "relativeTarget":  "../../../.ai/capabilities/issue-researcher.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "claude",
+                        "sourcePath":  ".ai/capabilities",
+                        "sourceItemRelativePath":  ".ai/capabilities/issue-triage.md",
+                        "destinationRelativePath":  ".claude/skills/capabilities/issue-triage.md",
+                        "relativeTarget":  "../../../.ai/capabilities/issue-triage.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "claude",
+                        "sourcePath":  ".ai/capabilities",
+                        "sourceItemRelativePath":  ".ai/capabilities/repo-sync.md",
+                        "destinationRelativePath":  ".claude/skills/capabilities/repo-sync.md",
+                        "relativeTarget":  "../../../.ai/capabilities/repo-sync.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "claude",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/spec-alignment-review.md",
+                        "destinationRelativePath":  ".claude/skills/workflows/spec-alignment-review.md",
+                        "relativeTarget":  "../../../.ai/workflows/spec-alignment-review.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "claude",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/spec-driven-workflow.md",
+                        "destinationRelativePath":  ".claude/skills/workflows/spec-driven-workflow.md",
+                        "relativeTarget":  "../../../.ai/workflows/spec-driven-workflow.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "claude",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/spec-review.md",
+                        "destinationRelativePath":  ".claude/skills/workflows/spec-review.md",
+                        "relativeTarget":  "../../../.ai/workflows/spec-review.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "claude",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/update-docs.md",
+                        "destinationRelativePath":  ".claude/skills/workflows/update-docs.md",
+                        "relativeTarget":  "../../../.ai/workflows/update-docs.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "github-copilot",
+                        "sourcePath":  ".ai/integrations/copilot-instructions.md",
+                        "sourceItemRelativePath":  ".ai/integrations/copilot-instructions.md",
+                        "destinationRelativePath":  ".github/copilot-instructions.md",
+                        "relativeTarget":  "../.ai/integrations/copilot-instructions.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "github-copilot",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/spec-alignment-review.md",
+                        "destinationRelativePath":  ".github/prompts/workflows/spec-alignment-review.md",
+                        "relativeTarget":  "../../../.ai/workflows/spec-alignment-review.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "github-copilot",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/spec-driven-workflow.md",
+                        "destinationRelativePath":  ".github/prompts/workflows/spec-driven-workflow.md",
+                        "relativeTarget":  "../../../.ai/workflows/spec-driven-workflow.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "github-copilot",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/spec-review.md",
+                        "destinationRelativePath":  ".github/prompts/workflows/spec-review.md",
+                        "relativeTarget":  "../../../.ai/workflows/spec-review.md",
+                        "itemType":  "file"
+                    },
+                    {
+                        "vendor":  "github-copilot",
+                        "sourcePath":  ".ai/workflows",
+                        "sourceItemRelativePath":  ".ai/workflows/update-docs.md",
+                        "destinationRelativePath":  ".github/prompts/workflows/update-docs.md",
+                        "relativeTarget":  "../../../.ai/workflows/update-docs.md",
+                        "itemType":  "file"
+                    }
+                ]
+}
